@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es-AR" data-type="place">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marcas y locales · Oeste Outlet</title>
+<meta name="description" content="Directorio completo de Oeste Outlet: buscá una marca, filtrá por rubro y mirá horarios y ubicación de cada local.">
+<meta name="theme-color" content="#FEAA23">
+<meta property="og:title" content="Marcas y locales · Oeste Outlet">
+<meta property="og:image" content="assets/img/kevingston.webp">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/anton-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=20261206131536">
+</head>
+<body data-header="amarillo">
+<main id="contenido">
+  <section class="cabecera g-amarillo cabecera--foto" aria-labelledby="titulo">
+    <div class="cabecera__trebol" aria-hidden="true"><img src="assets/img/kevingston.webp" alt="" width="1024" height="576"></div>
+    <div class="wrap">
+      <h1 class="d1" id="titulo">Marcas<br>y locales</h1>
+      <div class="cabecera__fila">
+        <p class="lead">Buscá por marca o rubro, mirá quién está abierto y en qué planta queda cada local.</p>
+      </div>
+      <span class="estado" data-abiertos>Locales abiertos ahora</span>
+    </div>
+  </section>
+
+  <div class="filtros">
+    <div class="wrap">
+      <form class="buscador" id="form-filtro" role="search" autocomplete="off">
+        <label class="sr-only" for="filtro-q">Buscar en el directorio</label>
+        <div class="buscador__campo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.6-4.6"/></svg>
+          <input id="filtro-q" type="search" placeholder="Marca, rubro o número de local">
+        </div>
+      </form>
+      <div class="chips" id="filtro-cat" role="group" aria-label="Filtrar por rubro"></div>
+    </div>
+  </div>
+
+  <section class="wrap" aria-label="Resultados del directorio" style="padding-bottom:120px">
+    <div class="resumen">
+      <span id="resumen-n" aria-live="polite"></span>
+      <span class="muestra">Horarios de muestra · a confirmar con cada local</span>
+    </div>
+    <div class="directorio" id="directorio"></div>
+  </section>
+</main>
+<script src="assets/js/data.js?v=20261206131536"></script>
+<script src="assets/js/site.js?v=20261206131536"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es-AR" data-type="place">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contacto y cómo llegar · Oeste Outlet</title>
+<meta name="description" content="Dirección, horarios generales, redes y cómo llegar a Oeste Outlet en Haedo.">
+<meta name="theme-color" content="#FEAA23">
+<meta property="og:title" content="Contacto · Oeste Outlet">
+<meta property="og:image" content="assets/img/fachada-fila.jpg">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/anton-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=20261206131536">
+</head>
+<body data-header="amarillo">
+<main id="contenido">
+  <section class="cabecera g-amarillo cabecera--foto" aria-labelledby="titulo">
+    <div class="cabecera__trebol" aria-hidden="true"><img src="assets/img/fachada-fila.jpg" alt="" width="1616" height="1080"></div>
+    <div class="wrap">
+      <h1 class="d1" id="titulo">Contacto</h1>
+      <p class="lead">Dónde estamos, cuándo abrimos y por dónde hablarnos.</p>
+    </div>
+  </section>
+
+  <section class="sec visita g-hueso" id="llegar" aria-labelledby="t-llegar">
+    <div class="wrap">
+      <h2 class="visita__dir" id="t-llegar"><span>Av. Dr. Luis</span> <span>Güemes 369</span> <span class="visita__zona">Haedo</span></h2>
+      <div class="visita__datos">
+        <div class="dato"><b>Dirección</b><p>Av. Dr. Luis Güemes 369, Haedo, Buenos Aires. Cerca del cruce con Av. Presidente Perón.</p></div>
+        <div class="dato"><b>En auto</b><p>Más de mil cocheras cubiertas.</p></div>
+        <div class="dato"><b>En transporte público</b><p>Armá tu recorrido en Google Maps. <span class="muestra">Líneas a confirmar</span></p></div>
+        <div class="acciones">
+          <a class="btn btn--naranja" href="https://www.google.com/maps/search/?api=1&amp;query=Oeste+Outlet+Av.+Dr.+Luis+G%C3%BCemes+369+Haedo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Abrir en Google Maps</a>
+          <a class="btn btn--linea" href="mapa.html">Mapa del shopping</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec g-blanco" aria-labelledby="t-horarios">
+    <div class="wrap dos" style="align-items:start">
+      <div style="display:grid;gap:24px;justify-items:start">
+        <h2 class="d2" id="t-horarios">Horarios generales</h2>
+        <p class="texto">Cada local maneja su horario. Consultá el de tu marca en el <a class="link" href="marcas.html">directorio</a>.</p>
+        <span class="muestra">Horario general de muestra · a confirmar</span>
+      </div>
+      <div class="horario-general" id="horario-general"></div>
+    </div>
+  </section>
+
+  <section class="sec g-tinta" aria-labelledby="t-redes">
+    <div class="wrap dos" style="align-items:start">
+      <h2 class="d2" id="t-redes">Hablemos</h2>
+      <div style="display:grid;gap:28px">
+        <div class="dato"><b>Instagram</b><p><a class="link" href="https://www.instagram.com/oesteoutlet.oficial/" target="_blank" rel="noopener">oesteoutlet.oficial</a></p></div>
+        <div class="dato"><b>Correo</b><p>Se publica cuando el shopping lo confirme. <span class="muestra">A confirmar</span></p></div>
+        <div class="dato"><b>Comercialización de locales</b><p>Canal de contacto para marcas interesadas. <span class="muestra">A confirmar</span></p></div>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="assets/js/data.js?v=20261206131536"></script>
+<script src="assets/js/site.js?v=20261206131536"></script>
+<script>
+  (function () {
+    var h = window.OESTE.centro.horarioGeneral, el = document.getElementById("horario-general");
+    var d = [["lun", "Lunes"], ["mar", "Martes"], ["mie", "Miércoles"], ["jue", "Jueves"], ["vie", "Viernes"], ["sab", "Sábado"], ["dom", "Domingo"]];
+    el.innerHTML = d.map(function (x) { var v = h[x[0]]; return "<div><span>" + x[1] + "</span><span>" + (v ? v[0] + " a " + v[1] + " h" : "Cerrado") + "</span></div>"; }).join("");
+  })();
+</script>
+</body>
+</html>

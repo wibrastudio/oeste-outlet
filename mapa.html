@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es-AR" data-type="place">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa del shopping · Oeste Outlet</title>
+<meta name="description" content="Plano de Oeste Outlet por planta: ubicá cada local, los accesos y el estacionamiento.">
+<meta name="theme-color" content="#FFF8F1">
+<meta property="og:title" content="Mapa del shopping · Oeste Outlet">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/anton-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=20261206131536">
+</head>
+<body data-header="tinta">
+<main id="contenido">
+  <section class="cabecera g-blanco" aria-labelledby="titulo" style="padding-bottom:40px">
+    <div class="cabecera__trebol" style="--c:var(--amarillo)" aria-hidden="true"></div>
+    <div class="wrap">
+      <h1 class="d1" id="titulo">Mapa</h1>
+      <p class="lead">Elegí la planta, buscá un local y mirá dónde queda antes de llegar.</p>
+    </div>
+  </section>
+
+  <section class="wrap" aria-label="Plano interactivo" style="padding-bottom:120px">
+    <div class="mapa">
+      <div class="mapa__panel">
+        <form class="buscador" role="search" autocomplete="off" onsubmit="return false">
+          <label class="sr-only" for="mapa-q">Buscar en el mapa</label>
+          <div class="buscador__campo" style="height:56px">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.6-4.6"/></svg>
+            <input id="mapa-q" type="search" placeholder="¿Qué local buscás?">
+          </div>
+        </form>
+        <div class="chips" id="mapa-cat" role="group" aria-label="Filtrar por rubro"></div>
+        <ul class="mapa__lista" id="mapa-lista" aria-label="Locales"></ul>
+        <div class="mapa__info" id="mapa-info" aria-live="polite" hidden></div>
+      </div>
+      <div class="mapa__lienzo">
+        <div class="mapa__barra">
+          <div class="chips" id="mapa-planta" role="group" aria-label="Planta">
+            <button class="chip" type="button" data-p="PB" aria-pressed="true">Planta baja</button>
+            <button class="chip" type="button" data-p="PA" aria-pressed="false">Primer piso</button>
+          </div>
+          <span class="muestra">Plano según el cartel del shopping · horarios a confirmar con cada local</span>
+        </div>
+        <div id="plano"></div>
+        <div class="leyenda" aria-hidden="true">
+          <span><i></i>Tiendas</span>
+          <span><i style="background:var(--amarillo-claro)"></i>Gastronomía</span>
+          <span><i style="background:#FFE0D4"></i>Entretenimiento</span>
+          <span><i style="background:var(--amarillo)"></i>Baños</span>
+          <span><i style="background:var(--tinta-2)"></i>Escalera mecánica</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec g-amarillo" aria-labelledby="t-estac">
+    <div class="wrap dos">
+      <div style="display:grid;gap:24px;justify-items:start">
+        <h2 class="d2" id="t-estac">Estacionamiento</h2>
+        <p class="lead">Más de mil cocheras cubiertas para venir en auto y despreocuparte.</p>
+        <a class="btn" href="preguntas.html#estacionamiento">Preguntas sobre estacionamiento</a>
+      </div>
+      <div class="foto-r" style="aspect-ratio:16/10"><img src="assets/img/fachada-roja.webp" alt="Fachada roja de Oeste Outlet sobre la avenida, con autos estacionados" loading="lazy" width="696" height="392"></div>
+    </div>
+  </section>
+</main>
+<script src="assets/js/data.js?v=20261206131536"></script>
+<script src="assets/js/site.js?v=20261206131536"></script>
+<script src="assets/js/mapa.js?v=20261206131536"></script>
+</body>
+</html>

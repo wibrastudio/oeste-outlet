@@ -1,0 +1,6 @@
+# Solo se publica la web (HTML + assets). Todo lo demás (marca, referencias, skills, notas) queda local.
+/*
+!/.gitignore
+!/.nojekyll
+!/*.html
+!/assets/
