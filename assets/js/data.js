@@ -120,7 +120,7 @@
       L("hola-canchera", "Hola Canchera", "accesorios", "Accesorios y moda", "PB", "Isla", H.tiendas, { logo: "assets/img/logos/hola-canchera.png" }), // en una isla del shopping
       L("miniso", "Miniso", "hogar", null, "PB", "10", H.tiendas, { destacado: true, logo: "assets/img/logos/miniso.svg" }),
       L("momo-store", "Momo Store", "hogar", null, "PB", "31", H.tiendas, { logo: "assets/img/logos/momo-store.png" }),
-      L("carrousel", "Jugueterías Carrousel", "hogar", "Juguetería", "PB", "32", H.tiendas, { logo: "assets/img/logos/carrousel.png" }),
+      L("carrousel", "Jugueterías Carrousel", "hogar", "Juguetería", "PB", "32", H.tiendas, { logo: "assets/img/logos/carrousel.png", logoEscala: 1.4 }),
       L("simmons", "Simmons", "hogar", "Colchones", "PB", "8", H.colchones, { logo: "assets/img/logos/simmons.png" }),
       L("magicstore", "Magicstore", "hogar", null, "PB", "28", H.tiendas, { logo: "assets/img/logos/magicstore.png", logoColor: "blanco" }),
       L("thonet-vander", "Thonet & Vander", "tecnologia", "Audio y tecnología", "PB", "Isla", H.tiendas, { logo: "assets/img/logos/thonet-vander.webp" }), // en una isla del shopping
@@ -131,9 +131,9 @@
       L("mcdonalds", "McDonald's", "gastronomia", "Hamburguesas", "PB", "30", H.comidas, { destacado: true, logo: "assets/img/logos/mcdonalds.svg" }),
       L("kfc", "KFC", "gastronomia", "Pollo frito", "PB", "46", H.comidas, { destacado: true, logo: "assets/img/logos/kfc.svg" }),
       L("burger-king", "Burger King", "gastronomia", "Hamburguesas", "PB", "49", H.comidas, { destacado: true, logo: "assets/img/logos/burger-king.svg" }),
-      L("betos-lomitos", "Betos Lomitos", "gastronomia", "Lomitos", "PB", "50", H.comidas, { destacado: true, logo: "assets/img/logos/betos-lomitos.png" }),
+      L("betos-lomitos", "Betos Lomitos", "gastronomia", "Lomitos", "PB", "50", H.comidas, { destacado: true, logo: "assets/img/logos/betos-lomitos.png", logoEscala: 1.4 }),
       L("cafe-martinez", "Café Martínez", "gastronomia", "Café", "PB", "53", H.cafe, { destacado: true, logo: "assets/img/logos/cafe-martinez.svg" }),
-      L("don-antonio", "Don Antonio", "gastronomia", "Pizzas y empanadas", "PB", "43", H.comidas, { destacado: true, logo: "assets/img/logos/don-antonio.png" }),
+      L("don-antonio", "Don Antonio", "gastronomia", "Pizzas y empanadas", "PB", "43", H.comidas, { destacado: true, logo: "assets/img/logos/don-antonio.png", logoEscala: 1.4 }),
       L("tiprendo", "Tiprendo", "gastronomia", "Heladería", "PB", "29", H.helados, { destacado: true, logo: "assets/img/logos/tiprendo.png" }),
       L("punto-verona", "Punto Verona", "gastronomia", null, "PB", "44", H.comidas, { logo: "assets/img/logos/punto-verona.png", logoColor: "blanco-con-fondo" }),
       L("al-amir", "Al Amir", "gastronomia", "Shawarma", "PB", "45", H.comidas, { logo: "assets/img/logos/al-amir.png" }),

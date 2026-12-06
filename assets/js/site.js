@@ -218,7 +218,16 @@
     var r = img.naturalWidth / img.naturalHeight; if (!r) return;
     var ALTO = 0.6, AREA = 0.25; // recuadro interno de 1 x 0.6
     var escala = +img.getAttribute("data-escala") || 1; // logoEscala en los datos: agranda un logo puntual
-    var w = Math.min(1, ALTO * r, Math.sqrt(AREA * r) * escala);
+    // con escala, el logo puede ocupar también el margen interno del recuadro (sin agrandar el recuadro)
+    var w = Math.min(escala > 1 ? 1.15 : 1, ALTO * r * (escala > 1 ? 1.15 : 1), Math.sqrt(AREA * r) * escala);
+    if (escala > 1) {
+      img.style.maxWidth = "none";
+      // tope de alto: el interior del recuadro (8:5), para que el recuadro no crezca
+      var c = img.parentNode, cs = getComputedStyle(c);
+      var anchoInt = c.offsetWidth - parseFloat(cs.borderLeftWidth) * 2 - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      var altoInt = c.offsetWidth * 5 / 8 - parseFloat(cs.borderTopWidth) * 2 - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      if (anchoInt > 0 && altoInt > 0) w = Math.min(w, (altoInt * r) / anchoInt);
+    }
     img.style.width = (w * 100).toFixed(1) + "%";
   }
   document.addEventListener("load", function (e) {
