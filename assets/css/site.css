@@ -361,8 +361,12 @@ body.menu-abierto .top { color: var(--tinta); background: transparent; box-shado
 .plan { position: relative; display: grid; grid-template-rows: auto 1fr; gap: 28px; text-decoration: none; }
 .plan__foto { aspect-ratio: 16 / 11; border-radius: var(--r-l); overflow: hidden; background: var(--tinta-2); }
 .plan__foto img { width: 100%; height: 100%; object-fit: cover; transition: transform 700ms var(--ease-out); }
-.plan__texto { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 24px; align-items: end; }
-.plan__texto p { grid-column: 1; max-width: 40ch; opacity: 0.9; }
+/* Título, estado (abierto/cerrado) y descripción apilados, siempre en el mismo orden */
+.plan__texto { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; justify-items: start; align-content: start; }
+.plan__texto h3 { order: 0; }
+.plan__texto .estado { order: 1; padding: 7px 14px 7px 12px; border-radius: 999px; background: var(--blanco); color: var(--tinta); }
+.plan__texto p { order: 2; max-width: 38ch; font-size: clamp(1.0625rem, 1.3vw, 1.25rem); line-height: 1.45; opacity: 0.9; }
+.g-naranja .plan__texto p { color: var(--blanco); font-weight: 600; }
 .plan__texto .btn { grid-column: 2; grid-row: 1 / span 2; }
 .plan__marco { display: grid; place-items: center; height: 100%; background: var(--amarillo); color: var(--tinta); position: relative; overflow: hidden; }
 .plan__marco .d2 { position: relative; z-index: 1; text-align: center; }
@@ -371,7 +375,7 @@ body.menu-abierto .top { color: var(--tinta); background: transparent; box-shado
   .plan:hover .plan__foto img { transform: scale(1.03); }
   .plan:hover .plan__marco::before { transform: rotate(45deg); }
 }
-@media (max-width: 860px) { .planes { grid-template-columns: 1fr; } .plan__texto { grid-template-columns: 1fr; } .plan__texto .btn { grid-column: 1; grid-row: auto; justify-self: start; } }
+@media (max-width: 860px) { .planes { grid-template-columns: 1fr; } .plan__texto .btn { grid-column: 1; grid-row: auto; justify-self: start; } }
 
 /* --- Accesos rápidos al directorio --------------------------------------- */
 .accesos-bloque { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
