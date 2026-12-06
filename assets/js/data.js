@@ -123,7 +123,7 @@
       L("carrousel", "Jugueterías Carrousel", "hogar", "Juguetería", "PB", "32", H.tiendas, { logo: "assets/img/logos/carrousel.png", logoEscala: 1.4 }),
       L("simmons", "Simmons", "hogar", "Colchones", "PB", "8", H.colchones, { logo: "assets/img/logos/simmons.png" }),
       L("magicstore", "Magicstore", "hogar", null, "PB", "28", H.tiendas, { logo: "assets/img/logos/magicstore.png", logoColor: "blanco" }),
-      L("thonet-vander", "Thonet & Vander", "tecnologia", "Audio y tecnología", "PB", "Isla", H.tiendas, { logo: "assets/img/logos/thonet-vander.webp" }), // en una isla del shopping
+      L("thonet-vander", "Thonet & Vander", "tecnologia", "Audio y tecnología", "PB", "Isla", H.tiendas, { logo: "assets/img/logos/thonet-vander.webp", logoColor: "blanco-con-fondo" }), // en una isla del shopping
       L("plaza-musica", "Plaza Música", "tecnologia", "Vinilos", "PB", "Isla", H.tiendas, { logo: "assets/img/logos/plaza-musica.svg" }), // en una isla del shopping
       L("365-kioscos", "365 Kioscos Argentinos", "kiosco", "Kiosco", "PB", "42", H.kiosco, { logo: "assets/img/logos/365-kioscos.png" }),
 
