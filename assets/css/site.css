@@ -548,6 +548,7 @@ body.bloqueado { overflow: hidden; }
 .plano .serv { stroke: none; }
 .plano .serv--banos { fill: var(--amarillo); }
 .plano .serv--escalera { fill: var(--tinta-2); }
+.plano .serv-ico { fill: var(--tinta); pointer-events: none; }
 .plano .zona { fill: var(--blanco); stroke: #E4D3C6; stroke-width: 2; }
 .plano .rotulo { font-size: 15px; font-weight: 800; fill: var(--tinta-2); letter-spacing: 0.04em; }
 .plano .acceso-p { fill: var(--tinta); }

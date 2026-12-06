@@ -65,6 +65,18 @@
     return e;
   }
 
+  // Pictograma de baños (hombre | mujer) dibujado en una grilla de 24x24 y centrado en el rectángulo
+  function iconoBanos(p) {
+    var s = Math.min(p.w, p.h) * 0.82;
+    var g = el("g", { class: "serv-ico", transform: "translate(" + (p.x + (p.w - s) / 2) + " " + (p.y + (p.h - s) / 2) + ") scale(" + s / 24 + ")", "aria-hidden": "true" });
+    g.appendChild(el("circle", { cx: 6.5, cy: 4.2, r: 2.3 }));
+    g.appendChild(el("path", { d: "M3.6 8.6Q3.6 7.4 4.8 7.4H8.2Q9.4 7.4 9.4 8.6V14.2H8.4V21.2Q8.4 22 7.6 22H7.2V14.8H5.8V22H5.4Q4.6 22 4.6 21.2V14.2H3.6Z" }));
+    g.appendChild(el("rect", { x: 11.55, y: 2, width: 0.9, height: 20, rx: 0.45 }));
+    g.appendChild(el("circle", { cx: 17.5, cy: 4.2, r: 2.3 }));
+    g.appendChild(el("path", { d: "M16.1 7.4H18.9Q19.8 7.4 20.1 8.3L21.6 15.6H19.2V22H18.8Q18.1 22 18.1 21.2V15.6H16.9V21.2Q16.9 22 16.2 22H15.8V15.6H13.4L14.9 8.3Q15.2 7.4 16.1 7.4Z" }));
+    return g;
+  }
+
   function dibujar() {
     var L = layout(st.planta);
     var svg = el("svg", { viewBox: "0 40 1000 480", class: "plano", role: "group", "aria-label": "Plano de " + U.plantaTxt(st.planta) });
@@ -81,8 +93,11 @@
     (SERVICIOS[st.planta] || []).forEach(function (s) {
       var p = caja(s.r);
       if (st.planta === "PA") p = { x: 600, y: 386, w: 30, h: 24 };
-      svg.appendChild(el("rect", { class: "serv serv--" + s.c, x: p.x, y: p.y, width: p.w, height: p.h, rx: 6 }));
-      svg.appendChild(el("title", {}, s.t));
+      var gs = el("g", {});
+      gs.appendChild(el("title", {}, s.t));
+      gs.appendChild(el("rect", { class: "serv serv--" + s.c, x: p.x, y: p.y, width: p.w, height: p.h, rx: 6 }));
+      if (s.c === "banos") gs.appendChild(iconoBanos(p));
+      svg.appendChild(gs);
     });
     L.locales.forEach(function (l) {
       var p = L.pos[l.id];
