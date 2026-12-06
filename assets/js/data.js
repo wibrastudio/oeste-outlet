@@ -125,7 +125,7 @@
       L("magicstore", "Magicstore", "hogar", null, "PB", "28", H.tiendas, { logo: "assets/img/logos/magicstore.png", logoColor: "blanco" }),
       L("thonet-vander", "Thonet & Vander", "tecnologia", "Audio y tecnología", "PB", "Isla", H.tiendas, { logo: "assets/img/logos/thonet-vander.png" }), // en una isla del shopping
       L("plaza-musica", "Plaza Música", "tecnologia", "Vinilos", "PB", "Isla", H.tiendas, { logo: "assets/img/logos/plaza-musica.svg" }), // en una isla del shopping
-      L("365-kioscos", "365 Kioscos Argentinos", "kiosco", "Kiosco", "PB", "42", H.kiosco, { logo: "assets/img/logos/365-kioscos.png" }),
+      L("365-kioscos", "365 Kioscos Argentinos", "kiosco", "Kiosco", "PB", "42", H.kiosco, { logo: "assets/img/logos/365-kioscos.png", logoEscala: 1.4 }),
 
       // Gastronomía
       L("mcdonalds", "McDonald's", "gastronomia", "Hamburguesas", "PB", "30", H.comidas, { destacado: true, logo: "assets/img/logos/mcdonalds.svg" }),
