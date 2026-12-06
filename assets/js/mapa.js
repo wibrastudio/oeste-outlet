@@ -31,7 +31,7 @@
   };
   // Islas en los pasillos (locales sin número): se ubican por id del local
   var ISLAS = {
-    PB: { "hola-canchera": [606, 1164, 629, 1208] } // en el pasillo, frente a Ver (34) y 47 Street (35)
+    PB: { "hola-canchera": [603, 1156, 632, 1217] } // en el pasillo, frente a Ver (34) y 47 Street (35)
   };
   // Servicios marcados en el cartel (baños y escaleras mecánicas)
   var SERVICIOS = {
@@ -86,12 +86,21 @@
     });
     L.locales.forEach(function (l) {
       var p = L.pos[l.id];
-      var g = el("g", { class: "local cat-" + l.categoria, tabindex: "0", role: "button", "data-id": l.id, "aria-label": l.nombre + ", local " + l.ubicacion.local });
+      var g = el("g", { class: "local cat-" + l.categoria, tabindex: "0", role: "button", "data-id": l.id, "aria-label": l.nombre + (CARTEL[st.planta][l.ubicacion.local] ? ", local " + l.ubicacion.local : ", isla") });
       var tenue = (st.cat && l.categoria !== st.cat) || (st.q && U.buscar(st.q, [l]).length === 0);
       if (tenue) g.classList.add("is-tenue");
       if (st.sel === l.id) g.classList.add("is-activo");
       g.appendChild(el("rect", { x: p.x, y: p.y, width: p.w, height: p.h, rx: Math.min(8, p.w / 4, p.h / 4) }));
       var cx = p.x + p.w / 2, cy = p.y + p.h / 2;
+      if (!CARTEL[st.planta][l.ubicacion.local]) {
+        // Isla: sin número, se muestra el nombre (en dos líneas si no entra en una)
+        var pal = l.nombre.split(" "), lineas = [l.nombre];
+        if (pal.length > 1 && l.nombre.length * 6.4 > p.w - 6) { var m = Math.ceil(pal.length / 2); lineas = [pal.slice(0, m).join(" "), pal.slice(m).join(" ")]; }
+        lineas.forEach(function (t, i) { g.appendChild(el("text", { class: "nom", x: cx, y: cy + 4 + (i - (lineas.length - 1) / 2) * 12, "text-anchor": "middle" }, t)); });
+        g.appendChild(el("title", {}, l.nombre + " · isla"));
+        svg.appendChild(g);
+        return;
+      }
       // Siempre el número, como en el cartel; el nombre solo si entra
       var nombre = l.nombre.length > 14 ? l.nombre.split(" ").pop() : l.nombre;
       var conNombre = p.w >= nombre.length * 8 + 14 && p.h >= 44;
