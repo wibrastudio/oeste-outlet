@@ -89,7 +89,7 @@
       L("puma", "Puma", "deporte", null, "PB", "13", H.tiendas, { destacado: true, logo: "assets/img/logos/puma.svg" }),
       L("addnice", "Addnice", "moda", null, "PB", "23", H.tiendas, { logo: "assets/img/logos/addnice.png" }),
       L("levis", "Levi's", "moda", null, "PB", "20", H.tiendas, { destacado: true, logo: "assets/img/logos/levis.svg" }),
-      L("cuesta-blanca", "Cuesta Blanca", "moda", null, "PB", "24", H.tiendas, { destacado: true, logo: "assets/img/logos/cuesta-blanca.svg" }),
+      L("cuesta-blanca", "Cuesta Blanca", "moda", null, "PB", "24", H.tiendas, { destacado: true, logo: "assets/img/logos/cuesta-blanca.svg", logoColor: "blanco" }),
       L("portsaid", "Portsaid", "moda", null, "PB", "36", H.tiendas, { destacado: true, logo: "assets/img/logos/portsaid.svg" }),
       L("equus", "Equus", "moda", null, "PB", "6", H.tiendas, { logo: "assets/img/logos/equus.svg", logoColor: "blanco" }),
       L("macowens", "Macowens", "moda", null, "PB", "4", H.tiendas, { logo: "assets/img/logos/macowens.png" }),
@@ -105,8 +105,8 @@
       L("cheeky", "Cheeky", "moda", null, "PB", "21", H.tiendas, { logo: "assets/img/logos/cheeky.svg" }),
       L("soho", "Soho", "moda", null, "PB", "2", H.tiendas, { logo: "assets/img/logos/soho.png" }),
       L("atomik", "Atomik", "moda", null, "PB", "33", H.tiendas, { logo: "assets/img/logos/atomik.svg" }),
-      L("santa-bohemia", "Santa Bohemia", "moda", null, "PB", "7", H.tiendas),
-      L("carters", "Carter's", "moda", null, "PB", "9", H.tiendas),
+      L("santa-bohemia", "Santa Bohemia", "moda", null, "PB", "7", H.tiendas, { logo: "assets/img/logos/santa-bohemia.svg", logoColor: "blanco" }),
+      L("carters", "Carter's", "moda", null, "PB", "9", H.tiendas, { logo: "assets/img/logos/carters.svg" }),
 
       // Accesorios, belleza, hogar y otros
       L("prune", "Prüne", "accesorios", null, "PB", "5", H.tiendas, { destacado: true, logo: "assets/img/logos/prune.png" }),
@@ -114,7 +114,7 @@
       L("rouge", "Rouge", "accesorios", null, "PB", "1", H.tiendas, { destacado: true, logo: "assets/img/logos/rouge.svg" }),
       L("pigmento", "Perfumerías Pigmento", "accesorios", "Perfumería", "PB", "37", H.tiendas, { logo: "assets/img/logos/pigmento.png" }),
       L("optical-world", "Optical World", "accesorios", "Óptica", "PB", "27a", H.tiendas, { logo: "assets/img/logos/optical-world.png" }),
-      L("todo-moda", "Todo Moda", "accesorios", null, "PB", "27b", H.tiendas),
+      L("todo-moda", "Todo Moda", "accesorios", null, "PB", "27b", H.tiendas, { logo: "assets/img/logos/todo-moda.png" }),
       L("miniso", "Miniso", "hogar", null, "PB", "10", H.tiendas, { destacado: true, logo: "assets/img/logos/miniso.svg" }),
       L("momo-store", "Momo Store", "hogar", null, "PB", "31", H.tiendas, { logo: "assets/img/logos/momo-store.png" }),
       L("carrousel", "Jugueterías Carrousel", "hogar", "Juguetería", "PB", "32", H.tiendas, { logo: "assets/img/logos/carrousel.png" }),
@@ -131,8 +131,8 @@
       L("don-antonio", "Don Antonio", "gastronomia", "Pizzas y empanadas", "PB", "43", H.comidas, { destacado: true, logo: "assets/img/logos/don-antonio.png" }),
       L("tiprendo", "Tiprendo", "gastronomia", "Heladería", "PB", "29", H.helados, { destacado: true, logo: "assets/img/logos/tiprendo.png" }),
       L("punto-verona", "Punto Verona", "gastronomia", null, "PB", "44", H.comidas, { logo: "assets/img/logos/punto-verona.png", logoColor: "blanco-con-fondo" }),
-      L("al-amir", "Al Amir", "gastronomia", "Shawarma", "PB", "45", H.comidas),
-      L("mostaza", "Mostaza", "gastronomia", "Hamburguesas", "PB", "52", H.comidas),
+      L("al-amir", "Al Amir", "gastronomia", "Shawarma", "PB", "45", H.comidas, { logo: "assets/img/logos/al-amir.png" }),
+      L("mostaza", "Mostaza", "gastronomia", "Hamburguesas", "PB", "52", H.comidas, { logo: "assets/img/logos/mostaza.png", logoColor: "blanco" }),
 
       // Cine y entretenimiento
       L("showcase", "Showcase", "entretenimiento", "Cine", "PB", "51", H.cine, { destacado: true, logo: "assets/img/logos/showcase.svg", logoColor: "blanco" }),
