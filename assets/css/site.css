@@ -530,27 +530,28 @@ body.bloqueado { overflow: hidden; }
 .mapa__lista button:hover { background: var(--hueso); }
 .mapa__lienzo { position: relative; border-radius: var(--r-l); background: var(--hueso); padding: clamp(12px, 2vw, 28px); overflow: hidden; }
 .mapa__barra { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
-.plano { width: 100%; height: auto; font-family: var(--texto); }
+.plano { display: block; width: 100%; max-width: 500px; height: auto; margin-inline: auto; font-family: var(--texto); }
 .plano .local { cursor: pointer; }
-.plano .local rect { fill: var(--blanco); stroke: var(--tinta); stroke-width: 2; transition: fill 200ms ease; }
+.plano .local .forma { fill: var(--blanco); stroke: var(--tinta); stroke-width: 1.6; stroke-linejoin: round; transition: fill 200ms ease; }
 .plano .local text { font-size: 13px; font-weight: 700; fill: var(--tinta); pointer-events: none; }
-.plano .local.cat-gastronomia rect { fill: var(--amarillo-claro); }
-.plano .local.cat-entretenimiento rect { fill: #FFE0D4; }
+.plano .local.cat-gastronomia .forma { fill: var(--amarillo-claro); }
+.plano .local.cat-entretenimiento .forma { fill: #FFE0D4; }
 .plano .local.is-tenue { opacity: 0.25; }
-.plano .local:hover rect, .plano .local:focus rect { fill: var(--amarillo); }
-.plano .local.is-activo rect { fill: var(--naranja); stroke: var(--naranja); }
+.plano .local:hover .forma, .plano .local:focus .forma { fill: var(--amarillo); }
+.plano .local.is-activo .forma { fill: var(--naranja); stroke: var(--naranja); }
 .plano .local.is-activo text { fill: var(--blanco); }
 .plano .local:focus { outline: none; }
-.plano .local:focus-visible rect { stroke-width: 4; }
+.plano .local:focus-visible .forma { stroke-width: 3.5; }
 .plano .pasillo { fill: none; }
-.plano .local text.nom { font-size: 11px; font-weight: 600; }
+.plano .local text.nom { font-size: 9px; font-weight: 600; }
 .plano .patio { fill: var(--crema, #FFF6EC); stroke: #E4D3C6; stroke-width: 2; stroke-dasharray: 6 5; }
 .plano .serv { stroke: none; }
 .plano .serv--banos { fill: var(--amarillo); }
 .plano .serv--escalera { fill: var(--tinta-2); }
 .plano .serv-ico { fill: var(--tinta); pointer-events: none; }
-.plano .zona { fill: var(--blanco); stroke: #E4D3C6; stroke-width: 2; }
-.plano .rotulo { font-size: 15px; font-weight: 800; fill: var(--tinta-2); letter-spacing: 0.04em; }
+.plano .zona { fill: #F3E7DC; stroke: var(--tinta); stroke-width: 2.4; stroke-linejoin: round; }
+.plano .rotulo { font-size: 13px; font-weight: 800; fill: var(--naranja); letter-spacing: 0.06em; }
+.plano .rotulo--chico { font-size: 8.5px; fill: var(--tinta-2); letter-spacing: 0.04em; }
 .plano .acceso-p { fill: var(--tinta); }
 .plano .acceso-t { font-size: 13px; font-weight: 800; fill: var(--blanco); }
 .leyenda { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 0.875rem; font-weight: 700; margin-top: 16px; }
@@ -563,8 +564,6 @@ body.bloqueado { overflow: hidden; }
   .mapa__panel { display: contents; }
   .mapa > * , .mapa__panel > * { min-width: 0; }
   .mapa .buscador { order: 1; } #mapa-cat { order: 2; } .mapa__lienzo { order: 3; } .mapa__info { order: 4; } .mapa__lista { order: 5; max-height: 320px; }
-  #plano { overflow-x: auto; overscroll-behavior-x: contain; margin-inline: calc(-1 * clamp(12px, 2vw, 28px)); padding-inline: clamp(12px, 2vw, 28px); scrollbar-width: thin; }
-  #plano .plano { min-width: 780px; }
   .mapa__lienzo { overflow: visible; }
 }
 

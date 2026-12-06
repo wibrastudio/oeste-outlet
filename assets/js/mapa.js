@@ -3,60 +3,81 @@
   "use strict";
   var D = window.OESTE, U = window.OESTE_UTIL;
   var lienzo = document.getElementById("plano"), lista = document.getElementById("mapa-lista"), info = document.getElementById("mapa-info");
-  var input = document.getElementById("mapa-q"), chipsPlanta = document.getElementById("mapa-planta"), chipsCat = document.getElementById("mapa-cat");
-  var st = { planta: "PB", sel: null, q: "", cat: "" };
+  var input = document.getElementById("mapa-q"), chipsCat = document.getElementById("mapa-cat");
+  var st = { sel: null, q: "", cat: "" };
   var NS = "http://www.w3.org/2000/svg";
 
   /*
-    Geometría tomada del cartel del shopping: cada local es [x1, y1, x2, y2] medido sobre el cartel
-    (vertical, con los locales 10-12-13 arriba). Se gira 90° para que el plano entre apaisado en la página.
+    Plano calcado del cartel del shopping, con la misma forma y orientación: planta baja vertical
+    y el primer piso arriba a la derecha. Cada local es un polígono [[x, y], ...] medido sobre la
+    foto del cartel; corregir() endereza la perspectiva de la foto.
     La clave es el número de local; para mover o sumar un local alcanza con editar esta tabla.
   */
-  var CARTEL = {
-    PB: {
-      "1": [518, 920, 582, 952], "2": [518, 893, 582, 920], "3": [518, 866, 582, 893], "4": [518, 838, 582, 866],
-      "5": [518, 810, 582, 838], "6": [518, 775, 582, 808], "7": [518, 730, 582, 765], "8": [510, 700, 570, 728],
-      "9": [510, 672, 565, 700], "10": [510, 545, 588, 665], "12": [590, 548, 622, 605], "13": [622, 555, 713, 640],
-      "15": [648, 645, 713, 718], "17": [640, 708, 668, 738], "18": [617, 790, 645, 810], "19": [617, 810, 645, 838],
-      "20": [617, 838, 668, 870], "21": [617, 870, 668, 905], "22": [625, 910, 795, 958], "23": [635, 965, 725, 995],
-      "24": [655, 997, 700, 1050], "25": [640, 1055, 695, 1090], "27a": [640, 1095, 675, 1116], "27b": [640, 1118, 675, 1146],
-      "28": [640, 1148, 658, 1190], "29": [640, 1192, 680, 1218], "30": [640, 1262, 675, 1330], "31": [505, 1270, 638, 1350],
-      "32": [505, 1240, 595, 1268], "33": [505, 1213, 595, 1240], "34": [505, 1188, 595, 1213], "35": [505, 1160, 595, 1188],
-      "36": [510, 1135, 595, 1160], "37": [568, 1088, 600, 1125], "38": [508, 998, 600, 1080], "41": [658, 1148, 680, 1190],
-      "42": [676, 1095, 690, 1116], "43": [701, 1008, 727, 1042], "44": [770, 1180, 795, 1208], "45": [766, 1210, 795, 1234],
-      "46": [728, 1020, 795, 1052], "49": [745, 1260, 787, 1286], "50": [760, 1236, 792, 1258], "51": [802, 895, 858, 1335],
-      "52": [677, 1290, 725, 1326], "53": [568, 608, 645, 668]
-    },
-    PA: { "54": [700, 350, 846, 540] }
+  function R(x1, y1, x2, y2) { return [[x1, y1], [x2, y1], [x2, y2], [x1, y2]]; }
+  // Parte superior de un círculo, cortada por una línea horizontal (el 53, al fondo del pasillo)
+  function arco(cx, cy, r, yCorte) {
+    var a0 = Math.asin((yCorte - cy) / r), pts = [];
+    for (var i = 0; i <= 24; i++) { var a = Math.PI - a0 + (Math.PI + 2 * a0) * i / 24; pts.push([cx + r * Math.cos(a), cy - r * Math.sin(a)]); }
+    return pts;
+  }
+  var FORMAS = {
+    "1": [[256, 684], [321, 684], [340, 704], [336, 714], [318, 722], [290, 725], [268, 720], [256, 708]],
+    "2": R(256, 653, 321, 684), "3": R(256, 622, 321, 653), "4": R(256, 588, 321, 622), "5": R(256, 559, 321, 588), "6": R(256, 515, 321, 559),
+    "7": R(252, 472, 319, 511),
+    "8": [[238, 434], [306, 434], [316, 456], [317, 472], [240, 472]],
+    "9": [[236, 407], [296, 407], [306, 434], [238, 434]],
+    "10": [[228, 268], [315, 268], [315, 330], [292, 342], [280, 365], [280, 401], [228, 401]],
+    "12": R(315, 266, 348, 330),
+    "13": [[348, 268], [398, 268], [398, 280], [448, 280], [448, 361], [380, 361], [362, 336], [348, 330]],
+    "15": [[385, 361], [455, 361], [455, 451], [415, 451], [415, 438], [377, 438], [377, 395]],
+    "17": R(377, 440, 415, 488),
+    "18": [[360, 505], [382, 505], [382, 531], [396, 531], [396, 559], [362, 559]],
+    "19": R(362, 559, 396, 588), "20": R(364, 588, 424, 625),
+    "21": [[366, 625], [424, 625], [424, 666], [369, 666]],
+    "22": [[369, 668], [556, 668], [556, 688], [568, 688], [568, 726], [388, 726]],
+    "23": [[384, 728], [499, 728], [499, 768], [394, 768]],
+    "24": [[394, 770], [469, 770], [469, 828], [408, 828]],
+    "26": R(406, 830, 471, 875), "27a": R(405, 879, 449, 902), "27b": R(405, 903, 463, 933),
+    "28": [[407, 935], [443, 935], [443, 988], [418, 988]], "41": R(444, 935, 463, 988),
+    "29": [[418, 990], [468, 990], [468, 1006], [460, 1020], [443, 1026], [426, 1020], [418, 1006]],
+    "30": R(431, 1076, 468, 1157),
+    "31": [[284, 1096], [431, 1096], [431, 1165], [349, 1168], [347, 1192], [285, 1199], [272, 1192], [272, 1120], [284, 1110]],
+    "32": R(271, 1059, 365, 1090), "33": R(268, 1027, 368, 1056), "34": R(265, 994, 374, 1024),
+    "35": R(259, 957, 374, 990), "36": R(271, 930, 374, 955), "37": R(331, 874, 371, 927),
+    "38": [[262, 824], [262, 806], [270, 790], [285, 781], [300, 780], [371, 780], [371, 868], [299, 868], [299, 826]],
+    "42": R(451, 879, 465, 902), "43": R(471, 770, 503, 828),
+    "44": R(563, 958, 593, 1000), "45": R(566, 1003, 597, 1028),
+    "46": R(505, 788, 578, 842),
+    "49": [[534, 1075], [556, 1058], [593, 1062], [593, 1092], [546, 1092]],
+    "50": [[560, 1031], [598, 1031], [598, 1062], [556, 1062]],
+    "51": [[574, 641], [640, 641], [674, 1152], [600, 1152]],
+    "52": [[471, 1102], [518, 1102], [516, 1143], [471, 1143]],
+    "53": arco(335, 375, 55, 400),
+    "54": [[412, 57], [572, 55], [585, 250], [545, 262], [522, 227], [447, 227], [447, 200], [415, 200]]
   };
   // Islas en los pasillos (locales sin número): se ubican por id del local
   var ISLAS = {
-    PB: { "hola-canchera": [603, 1156, 632, 1217] } // en el pasillo, frente a Ver (34) y 47 Street (35)
+    "hola-canchera": R(382, 946, 398, 1022) // en el pasillo, frente a Ver (34) y 47 Street (35)
   };
-  // Servicios marcados en el cartel (baños y escaleras mecánicas)
-  var SERVICIOS = {
-    PB: [
-      { t: "Baños", r: [632, 765, 670, 788], c: "banos" }, { t: "Baños", r: [738, 1290, 800, 1320], c: "banos" },
-      { t: "Escalera", r: [596, 676, 618, 704], c: "escalera" }, { t: "Escalera", r: [698, 1218, 714, 1244], c: "escalera" }
-    ],
-    PA: [{ t: "Escalera", r: [762, 486, 784, 506], c: "escalera" }]
-  };
-  var OX = 500, OY = 540, ANCHO = 365, S = 1.15, MX = 30, MY = 70;
-  // Pasa un rectángulo del cartel (vertical) al plano apaisado
-  function caja(r) { return { x: MX + (r[1] - OY) * S, y: MY + (ANCHO - (r[2] - OX)) * S, w: (r[3] - r[1]) * S, h: (r[2] - r[0]) * S }; }
+  // Contorno del edificio en planta baja (el pasillo queda como fondo)
+  var EDIFICIO = [[228, 267], [398, 267], [398, 280], [455, 280], [455, 451], [415, 451], [415, 490], [420, 503], [420, 531], [396, 531], [396, 588], [424, 588], [424, 668], [556, 668], [556, 688], [574, 688], [574, 641], [640, 641], [674, 1152], [600, 1152], [609, 1140], [540, 1140], [518, 1143], [471, 1143], [468, 1157], [431, 1158], [349, 1168], [347, 1192], [285, 1199], [272, 1192], [272, 1120], [284, 1110], [284, 1096], [271, 1090], [268, 1027], [265, 994], [259, 990], [259, 957], [271, 955], [271, 930], [331, 927], [331, 874], [299, 868], [299, 826], [262, 824], [258, 800], [258, 730], [262, 722], [256, 706], [256, 515], [254, 511], [252, 472], [238, 472], [236, 407], [228, 401]];
+  // Servicios marcados en el cartel
+  var SERVICIOS = [
+    { t: "Baños", r: R(382, 505, 420, 530), c: "banos" }, { t: "Baños", r: R(540, 1096, 609, 1140), c: "banos" }, { t: "Baños", r: R(465, 62, 490, 96), c: "banos" },
+    { t: "Escalera mecánica", r: R(333, 411, 351, 445), c: "escalera" }, { t: "Escalera mecánica", r: R(490, 1021, 503, 1049), c: "escalera" }, { t: "Escalera mecánica", r: R(497, 203, 514, 222), c: "escalera" }
+  ];
 
-  function layout(planta) {
-    var islas = ISLAS[planta] || {};
-    function rect(l) { return CARTEL[planta][l.ubicacion.local] || islas[l.id]; }
-    var ls = D.locales.filter(function (l) { return l.ubicacion.planta === planta && rect(l); });
-    var pos = {};
-    ls.forEach(function (l) {
-      var r = rect(l);
-      // El primer piso tiene un solo local: se muestra centrado y más grande
-      pos[l.id] = planta === "PA" ? { x: 360, y: 90, w: 280, h: 330 } : caja(r);
-    });
-    return { locales: ls, pos: pos };
+  // La foto del cartel está tomada levemente de costado: se compensa el corrimiento hacia la derecha
+  function corregir(p) { var k = 0.024 + (p[0] - 160) / 540 * 0.036; return [p[0] - (p[1] - 268) * k, p[1]]; }
+  function cor(pts) { return pts.map(corregir); }
+  function caja(pts) {
+    var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+    pts.forEach(function (p) { x0 = Math.min(x0, p[0]); y0 = Math.min(y0, p[1]); x1 = Math.max(x1, p[0]); y1 = Math.max(y1, p[1]); });
+    return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
   }
+  function d(pts) { return "M" + pts.map(function (p) { return p[0].toFixed(1) + " " + p[1].toFixed(1); }).join("L") + "Z"; }
+  function forma(l) { return l.ubicacion.local === "Isla" || /^isla$/i.test(l.ubicacion.local) ? ISLAS[l.id] : FORMAS[l.ubicacion.local]; }
+  function esIsla(l) { return !FORMAS[l.ubicacion.local]; }
 
   function el(tag, attrs, txt) {
     var e = document.createElementNS(NS, tag);
@@ -78,51 +99,51 @@
   }
 
   function dibujar() {
-    var L = layout(st.planta);
-    var svg = el("svg", { viewBox: "0 40 1000 480", class: "plano", role: "group", "aria-label": "Plano de " + U.plantaTxt(st.planta) });
-    svg.appendChild(el("rect", { class: "zona", x: 10, y: 50, width: 980, height: 460, rx: 36 }));
-    if (st.planta === "PB") {
-      // Patio de comidas, donde lo marca el cartel
-      var pc = caja([685, 1062, 800, 1258]);
-      svg.appendChild(el("rect", { class: "patio", x: pc.x, y: pc.y, width: pc.w, height: pc.h, rx: 18 }));
-      svg.appendChild(el("text", { class: "rotulo", x: pc.x + pc.w / 2, y: pc.y + pc.h / 2 - 4, "text-anchor": "middle" }, "PATIO"));
-      svg.appendChild(el("text", { class: "rotulo", x: pc.x + pc.w / 2, y: pc.y + pc.h / 2 + 14, "text-anchor": "middle" }, "DE COMIDAS"));
-    } else {
-      svg.appendChild(el("text", { class: "rotulo", x: 500, y: 470, "text-anchor": "middle" }, "PRIMER PISO"));
-    }
-    (SERVICIOS[st.planta] || []).forEach(function (s) {
-      var p = caja(s.r);
-      if (st.planta === "PA") p = { x: 600, y: 386, w: 30, h: 24 };
-      var gs = el("g", {});
-      gs.appendChild(el("title", {}, s.t));
-      gs.appendChild(el("rect", { class: "serv serv--" + s.c, x: p.x, y: p.y, width: p.w, height: p.h, rx: 6 }));
-      if (s.c === "banos") gs.appendChild(iconoBanos(p));
-      svg.appendChild(gs);
-    });
-    L.locales.forEach(function (l) {
-      var p = L.pos[l.id];
-      var g = el("g", { class: "local cat-" + l.categoria, tabindex: "0", role: "button", "data-id": l.id, "aria-label": l.nombre + (CARTEL[st.planta][l.ubicacion.local] ? ", local " + l.ubicacion.local : ", isla") });
+    var ed = cor(EDIFICIO), pa = cor(FORMAS["54"]), bE = caja(ed), bP = caja(pa);
+    var x0 = bE.x - 14, y0 = bP.y - 34, x1 = Math.max(bE.x + bE.w, bP.x + bP.w) + 14, y1 = bE.y + bE.h + 14;
+    var svg = el("svg", { viewBox: [x0, y0, x1 - x0, y1 - y0].map(function (n) { return n.toFixed(1); }).join(" "), class: "plano", role: "group", "aria-label": "Plano del shopping: planta baja y primer piso" });
+    // Rótulos de planta, como en el cartel
+    svg.appendChild(el("text", { class: "rotulo", x: bP.x, y: bP.y - 12 }, "PRIMER PISO"));
+    svg.appendChild(el("text", { class: "rotulo", x: bE.x, y: bE.y - 12 }, "PLANTA BAJA"));
+    svg.appendChild(el("path", { class: "zona", d: d(ed) }));
+    // Patio de comidas
+    var pc = corregir([510, 940]);
+    svg.appendChild(el("text", { class: "rotulo rotulo--chico", x: pc[0], y: pc[1], "text-anchor": "middle" }, "PATIO"));
+    svg.appendChild(el("text", { class: "rotulo rotulo--chico", x: pc[0], y: pc[1] + 13, "text-anchor": "middle" }, "DE COMIDAS"));
+
+    var ls = D.locales.filter(function (l) { return forma(l); });
+    // El 53 (redondo, al fondo del pasillo) se dibuja encima de sus vecinos
+    ls.sort(function (a, b) { return (a.ubicacion.local === "53") - (b.ubicacion.local === "53"); });
+    ls.forEach(function (l) {
+      var pts = cor(forma(l)), p = caja(pts), isla = esIsla(l);
+      var g = el("g", { class: "local cat-" + l.categoria + (isla ? " es-isla" : ""), tabindex: "0", role: "button", "data-id": l.id, "aria-label": l.nombre + (isla ? ", isla" : ", local " + l.ubicacion.local) });
       var tenue = (st.cat && l.categoria !== st.cat) || (st.q && U.buscar(st.q, [l]).length === 0);
       if (tenue) g.classList.add("is-tenue");
       if (st.sel === l.id) g.classList.add("is-activo");
-      g.appendChild(el("rect", { x: p.x, y: p.y, width: p.w, height: p.h, rx: Math.min(8, p.w / 4, p.h / 4) }));
+      g.appendChild(el("title", {}, l.nombre + (isla ? " · isla" : " · local " + l.ubicacion.local)));
+      g.appendChild(el("path", { class: "forma", d: d(pts) }));
       var cx = p.x + p.w / 2, cy = p.y + p.h / 2;
-      if (!CARTEL[st.planta][l.ubicacion.local]) {
-        // Isla: sin número, se muestra el nombre (en dos líneas si no entra en una)
-        var pal = l.nombre.split(" "), lineas = [l.nombre];
-        if (pal.length > 1 && l.nombre.length * 6.4 > p.w - 6) { var m = Math.ceil(pal.length / 2); lineas = [pal.slice(0, m).join(" "), pal.slice(m).join(" ")]; }
-        lineas.forEach(function (t, i) { g.appendChild(el("text", { class: "nom", x: cx, y: cy + 4 + (i - (lineas.length - 1) / 2) * 12, "text-anchor": "middle" }, t)); });
-        g.appendChild(el("title", {}, l.nombre + " · isla"));
-        svg.appendChild(g);
-        return;
+      if (l.ubicacion.local === "53") cy += 4;
+      if (isla) {
+        // Isla: sin número, el nombre a lo largo de la isla
+        var rot = p.h > p.w, largo = rot ? p.h : p.w, fs = Math.min(10, (largo - 6) / (l.nombre.length * 0.6));
+        g.appendChild(el("text", { class: "nom", x: cx, y: cy + fs * 0.35, "text-anchor": "middle", "font-size": fs.toFixed(1), transform: rot ? "rotate(-90 " + cx + " " + cy + ")" : "" }, l.nombre));
+      } else {
+        // Siempre el número, como en el cartel; el nombre solo si entra
+        var num = l.ubicacion.local, f = Math.min(13, p.h * 0.62, (p.w - 3) / (num.length * 0.62));
+        var nombre = l.nombre.length > 14 ? l.nombre.split(" ").pop() : l.nombre;
+        var conNombre = p.w >= nombre.length * 6 + 10 && p.h >= 38;
+        g.appendChild(el("text", { class: "num", x: cx, y: cy + (conNombre ? -2 : f * 0.36), "text-anchor": "middle", "font-size": f.toFixed(1) }, num));
+        if (conNombre) g.appendChild(el("text", { class: "nom", x: cx, y: cy + 12, "text-anchor": "middle" }, nombre));
       }
-      // Siempre el número, como en el cartel; el nombre solo si entra
-      var nombre = l.nombre.length > 14 ? l.nombre.split(" ").pop() : l.nombre;
-      var conNombre = p.w >= nombre.length * 8 + 14 && p.h >= 44;
-      g.appendChild(el("text", { class: "num", x: cx, y: cy + (conNombre ? -3 : 5), "text-anchor": "middle" }, l.ubicacion.local));
-      if (conNombre) g.appendChild(el("text", { class: "nom", x: cx, y: cy + 14, "text-anchor": "middle" }, nombre));
-      g.appendChild(el("title", {}, l.nombre + " · local " + l.ubicacion.local));
       svg.appendChild(g);
+    });
+    SERVICIOS.forEach(function (s) {
+      var p = caja(cor(s.r)), gs = el("g", {});
+      gs.appendChild(el("title", {}, s.t));
+      gs.appendChild(el("rect", { class: "serv serv--" + s.c, x: p.x, y: p.y, width: p.w, height: p.h, rx: 4 }));
+      if (s.c === "banos") gs.appendChild(iconoBanos(p));
+      svg.appendChild(gs);
     });
     lienzo.innerHTML = "";
     lienzo.appendChild(svg);
@@ -138,24 +159,18 @@
   function seleccionar(id, desdeLista) {
     var l = U.local(id); if (!l) return;
     st.sel = id;
-    if (l.ubicacion.planta !== st.planta) { st.planta = l.ubicacion.planta; pintarPlanta(); }
     dibujar(); pintarLista();
     info.hidden = false;
     info.innerHTML = '<span class="tag">' + U.esc(U.cat(l.categoria).nombre) + '</span><p class="d3">' + U.esc(l.nombre) + "</p><p>" + U.plantaTxt(l.ubicacion.planta) + (/^isla$/i.test(l.ubicacion.local) ? " · En una isla" : " · Local " + U.esc(l.ubicacion.local)) + "</p>" + U.estadoHTML(l) + '<a class="btn btn--claro" href="marcas.html#' + l.id + '" style="justify-self:start;margin-top:6px">Ver ficha y horarios</a>';
     history.replaceState(null, "", "?local=" + id);
-    var cont = document.getElementById("plano"), act = cont.querySelector(".is-activo");
-    if (act && cont.scrollWidth > cont.clientWidth) {
-      var r = act.getBoundingClientRect(), c = cont.getBoundingClientRect();
-      cont.scrollBy({ left: r.left - c.left - c.width / 2 + r.width / 2, behavior: "smooth" });
+    // Si el local quedó fuera de la pantalla, se lleva el plano hasta él
+    var act = lienzo.querySelector(".is-activo");
+    if (desdeLista && act) {
+      var r = act.getBoundingClientRect(), alto = window.innerHeight;
+      if (r.top < 90 || r.bottom > alto - 20) act.scrollIntoView({ behavior: "smooth", block: "center" });
     }
-    if (desdeLista && window.matchMedia("(max-width: 960px)").matches) lienzo.scrollIntoView({ behavior: "smooth", block: "center" });
   }
 
-  function pintarPlanta() {
-    Array.prototype.forEach.call(chipsPlanta.querySelectorAll("button"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-p") === st.planta)); });
-  }
-
-  chipsPlanta.addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; st.planta = b.getAttribute("data-p"); pintarPlanta(); dibujar(); });
   chipsCat.innerHTML = '<button class="chip" type="button" data-c="" aria-pressed="true">Todos</button>' + D.categorias.map(function (c) { return '<button class="chip" type="button" data-c="' + c.id + '" aria-pressed="false">' + U.esc(c.corto) + "</button>"; }).join("");
   chipsCat.addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return;
@@ -169,6 +184,6 @@
   lienzo.addEventListener("keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("local")) { e.preventDefault(); seleccionar(e.target.getAttribute("data-id")); var n = lienzo.querySelector('[data-id="' + e.target.getAttribute("data-id") + '"]'); if (n) n.focus(); } });
 
   var inicial = new URLSearchParams(location.search).get("local");
-  pintarPlanta(); dibujar(); pintarLista();
-  if (inicial) seleccionar(inicial);
+  dibujar(); pintarLista();
+  if (inicial) seleccionar(inicial, true);
 })();
