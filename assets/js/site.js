@@ -224,7 +224,7 @@
     var t = e.target; if (t.tagName === "IMG" && t.parentNode && t.parentNode.classList && t.parentNode.classList.contains("marca-logo")) equilibrarLogo(t);
   }, true);
   function filaLocal(l, conPlanta) {
-    var sub = (l.rubro || cat(l.categoria).nombre) + (conPlanta ? " · " + plantaTxt(l.ubicacion.planta) + ", local " + l.ubicacion.local : "");
+    var sub = (l.rubro || cat(l.categoria).nombre) + (conPlanta ? " · " + plantaTxt(l.ubicacion.planta) + (/^isla$/i.test(l.ubicacion.local) ? ", en una isla" : ", local " + l.ubicacion.local) : "");
     return '<li><a href="marcas.html#' + l.id + '"><span class="d4">' + esc(l.nombre) + "</span><small>" + esc(sub) + "</small>" + estadoHTML(l) + "</a></li>";
   }
   function renderLista(el) {

@@ -72,6 +72,7 @@
       { id: "deporte", nombre: "Deporte", corto: "Deporte" },
       { id: "accesorios", nombre: "Accesorios y belleza", corto: "Belleza" },
       { id: "hogar", nombre: "Hogar, regalos y juguetes", corto: "Hogar" },
+      { id: "tecnologia", nombre: "Tecnología y música", corto: "Tecno" },
       { id: "kiosco", nombre: "Kioscos", corto: "Kiosco" },
       { id: "gastronomia", nombre: "Gastronomía", corto: "Comer" },
       { id: "entretenimiento", nombre: "Cine y entretenimiento", corto: "Planes" }
@@ -115,11 +116,14 @@
       L("pigmento", "Perfumerías Pigmento", "accesorios", "Perfumería", "PB", "37", H.tiendas, { logo: "assets/img/logos/pigmento.png" }),
       L("optical-world", "Optical World", "accesorios", "Óptica", "PB", "27a", H.tiendas, { logo: "assets/img/logos/optical-world.png" }),
       L("todo-moda", "Todo Moda", "accesorios", null, "PB", "27b", H.tiendas, { logo: "assets/img/logos/todo-moda.png" }),
+      L("hola-canchera", "Hola Canchera", "accesorios", "Accesorios y moda", "PB", "Isla", H.tiendas), // en una isla del shopping
       L("miniso", "Miniso", "hogar", null, "PB", "10", H.tiendas, { destacado: true, logo: "assets/img/logos/miniso.svg" }),
       L("momo-store", "Momo Store", "hogar", null, "PB", "31", H.tiendas, { logo: "assets/img/logos/momo-store.png" }),
       L("carrousel", "Jugueterías Carrousel", "hogar", "Juguetería", "PB", "32", H.tiendas, { logo: "assets/img/logos/carrousel.png" }),
       L("simmons", "Simmons", "hogar", "Colchones", "PB", "8", H.colchones, { logo: "assets/img/logos/simmons.png" }),
       L("magicstore", "Magicstore", "hogar", null, "PB", "28", H.tiendas, { logo: "assets/img/logos/magicstore.png", logoColor: "blanco" }),
+      L("thonet-vander", "Thonet & Vander", "tecnologia", "Audio y tecnología", "PB", "Isla", H.tiendas), // en una isla del shopping
+      L("game-club", "Game Club", "tecnologia", "Vinilos", "PB", "Isla", H.tiendas), // en una isla del shopping
       L("365-kioscos", "365 Kioscos Argentinos", "kiosco", "Kiosco", "PB", "42", H.kiosco, { logo: "assets/img/logos/365-kioscos.png" }),
 
       // Gastronomía
@@ -133,6 +137,7 @@
       L("punto-verona", "Punto Verona", "gastronomia", null, "PB", "44", H.comidas, { logo: "assets/img/logos/punto-verona.png", logoColor: "blanco-con-fondo" }),
       L("al-amir", "Al Amir", "gastronomia", "Shawarma", "PB", "45", H.comidas, { logo: "assets/img/logos/al-amir.png" }),
       L("mostaza", "Mostaza", "gastronomia", "Hamburguesas", "PB", "52", H.comidas, { logo: "assets/img/logos/mostaza.png", logoColor: "blanco" }),
+      L("subway", "Subway", "gastronomia", "Sándwiches", "PB", "Isla", H.comidas), // en una isla del shopping
 
       // Cine y entretenimiento
       L("showcase", "Showcase", "entretenimiento", "Cine", "PB", "51", H.cine, { destacado: true, logo: "assets/img/logos/showcase.svg", logoColor: "blanco" }),

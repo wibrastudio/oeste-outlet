@@ -111,7 +111,7 @@
     if (l.ubicacion.planta !== st.planta) { st.planta = l.ubicacion.planta; pintarPlanta(); }
     dibujar(); pintarLista();
     info.hidden = false;
-    info.innerHTML = '<span class="tag">' + U.esc(U.cat(l.categoria).nombre) + '</span><p class="d3">' + U.esc(l.nombre) + "</p><p>" + U.plantaTxt(l.ubicacion.planta) + " · Local " + U.esc(l.ubicacion.local) + "</p>" + U.estadoHTML(l) + '<a class="btn btn--claro" href="marcas.html#' + l.id + '" style="justify-self:start;margin-top:6px">Ver ficha y horarios</a>';
+    info.innerHTML = '<span class="tag">' + U.esc(U.cat(l.categoria).nombre) + '</span><p class="d3">' + U.esc(l.nombre) + "</p><p>" + U.plantaTxt(l.ubicacion.planta) + (/^isla$/i.test(l.ubicacion.local) ? " · En una isla" : " · Local " + U.esc(l.ubicacion.local)) + "</p>" + U.estadoHTML(l) + '<a class="btn btn--claro" href="marcas.html#' + l.id + '" style="justify-self:start;margin-top:6px">Ver ficha y horarios</a>';
     history.replaceState(null, "", "?local=" + id);
     var cont = document.getElementById("plano"), act = cont.querySelector(".is-activo");
     if (act && cont.scrollWidth > cont.clientWidth) {
