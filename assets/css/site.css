@@ -409,6 +409,12 @@ body.menu-abierto .top { color: var(--tinta); background: transparent; box-shado
 .visita__dir span { display: block; }
 .visita__dir .visita__zona { color: var(--naranja); }
 .visita__datos { display: grid; gap: 28px; }
+@media (min-width: 961px) {
+  .visita .wrap { align-items: start; }
+  /* la mayúscula del titular arranca ~0.16em debajo de su caja: el bloque baja lo mismo */
+  .visita__datos { padding-top: calc(clamp(3rem, 8.4vw, 7.6rem) * 0.162 - 5px); }
+  .visita__datos > .dato:first-child { padding-top: 0; border-top: 0; }
+}
 .dato { display: grid; gap: 6px; padding-top: 18px; border-top: 2px solid currentColor; }
 .dato b { font-size: 0.875rem; letter-spacing: 0.02em; }
 .dato p { font-size: 1.1875rem; font-weight: 600; }
