@@ -341,7 +341,8 @@
       '<div class="ficha__cuerpo">' +
       '<div class="ficha__estado">' + estadoHTML(l) + "</div>" +
       (l.aConfirmar ? '<span class="muestra" style="justify-self:start">' + (l.logo ? "Horarios y ubicación" : "Horarios, ubicación y logo") + " de muestra · a confirmar</span>" : "") +
-      '<div class="ficha__ubi"><div class="caja"><b>Planta</b><span>' + plantaTxt(l.ubicacion.planta) + '</span></div><div class="caja"><b>Local</b><span>' + esc(l.ubicacion.local) + "</span></div></div>" +
+      '<div class="ficha__ubi"><div class="caja"><b>Planta</b><span>' + plantaTxt(l.ubicacion.planta) + '</span></div><div class="caja"><b>Local</b><span>' + esc(l.ubicacion.local) + "</span></div>" +
+        '<div class="caja caja--ancha"><b>Teléfono</b>' + (l.telefono ? '<a href="tel:' + esc(l.telefono.replace(/[^\d+]/g, "")) + '">' + esc(l.telefono) + "</a>" : '<span class="caja__pendiente">A confirmar</span>') + "</div></div>" +
       '<div style="display:grid;gap:10px"><h3 class="tag">Horarios de atención</h3><table class="semana"><tbody>' + filas + "</tbody></table></div>" + esp +
       '<div class="acciones"><a class="btn" href="mapa.html?local=' + l.id + '">' + I.mapa + 'Ver en el mapa</a><a class="btn btn--linea" href="contacto.html#llegar">Cómo llegar</a></div>' +
       "</div>";

@@ -517,7 +517,11 @@ body.menu-abierto .top { color: var(--tinta); background: transparent; box-shado
 .ficha__ubi { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .caja { padding: 18px; border-radius: var(--r-m); background: var(--hueso); display: grid; gap: 4px; }
 .caja b { font-size: 0.8125rem; letter-spacing: 0.03em; }
-.caja span { font-family: var(--display); font-size: 2rem; line-height: 1.1; text-transform: uppercase; }
+.caja span, .caja a { font-family: var(--display); font-size: 2rem; line-height: 1.1; text-transform: uppercase; }
+.caja a { color: inherit; text-decoration: none; justify-self: start; }
+.caja a:hover { color: var(--naranja); }
+.caja--ancha { grid-column: 1 / -1; }
+.caja span.caja__pendiente { color: var(--tinta-2); }
 body.bloqueado { overflow: hidden; }
 
 /* --- Mapa ---------------------------------------------------------------- */

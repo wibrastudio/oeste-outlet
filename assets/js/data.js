@@ -16,6 +16,7 @@
     aConfirmar:  true,                   // horarios/ubicación de muestra hasta que el cliente los cargue
     destacado:   true,                   // aparece en la home
     logo:        "assets/img/logos/nike.svg", // opcional; sin logo se muestra un monograma provisorio
+    telefono:    "011 4000-0000",        // opcional; sin teléfono la ficha muestra "A confirmar"
     logoEscala:  1.4,                    // opcional; agranda el logo dentro del recuadro (1 = tamaño equilibrado)
     logoColor:   "blanco"                // opcional; "blanco" = logo blanco sin fondo, "blanco-con-fondo" = logo blanco sobre un fondo de color. Los dos se muestran en negro sobre blanco
   }
