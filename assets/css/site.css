@@ -645,7 +645,7 @@ body.bloqueado { overflow: hidden; }
 .lugar__pista { display: flex; align-items: center; gap: clamp(14px, 2vw, 32px); padding-inline: var(--gutter); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none; overscroll-behavior-x: contain; }
 .lugar__pista::-webkit-scrollbar { display: none; }
 .lugar__pista > * { flex: none; scroll-snap-align: start; }
-.lugar__intro { width: min(84vw, 540px); display: grid; gap: 24px; align-content: center; justify-items: start; padding-right: clamp(0px, 3vw, 48px); }
+.lugar__intro { width: min(84vw, 720px); display: grid; gap: 24px; align-content: center; justify-items: start; padding-right: clamp(0px, 3vw, 48px); }
 .lugar__intro .d1 span { color: var(--amarillo); }
 .lugar__pista-hint { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; color: var(--amarillo); }
 .lugar__pista-hint svg { width: 20px; height: 20px; }
