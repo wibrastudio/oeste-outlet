@@ -29,6 +29,10 @@
     },
     PA: { "54": [700, 350, 846, 540] }
   };
+  // Islas en los pasillos (locales sin número): se ubican por id del local
+  var ISLAS = {
+    PB: { "hola-canchera": [606, 1164, 629, 1208] } // en el pasillo, frente a Ver (34) y 47 Street (35)
+  };
   // Servicios marcados en el cartel (baños y escaleras mecánicas)
   var SERVICIOS = {
     PB: [
@@ -42,10 +46,12 @@
   function caja(r) { return { x: MX + (r[1] - OY) * S, y: MY + (ANCHO - (r[2] - OX)) * S, w: (r[3] - r[1]) * S, h: (r[2] - r[0]) * S }; }
 
   function layout(planta) {
-    var ls = D.locales.filter(function (l) { return l.ubicacion.planta === planta && CARTEL[planta][l.ubicacion.local]; });
+    var islas = ISLAS[planta] || {};
+    function rect(l) { return CARTEL[planta][l.ubicacion.local] || islas[l.id]; }
+    var ls = D.locales.filter(function (l) { return l.ubicacion.planta === planta && rect(l); });
     var pos = {};
     ls.forEach(function (l) {
-      var r = CARTEL[planta][l.ubicacion.local];
+      var r = rect(l);
       // El primer piso tiene un solo local: se muestra centrado y más grande
       pos[l.id] = planta === "PA" ? { x: 360, y: 90, w: 280, h: 330 } : caja(r);
     });
