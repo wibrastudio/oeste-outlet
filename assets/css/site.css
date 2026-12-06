@@ -533,7 +533,7 @@ body.bloqueado { overflow: hidden; }
 .plano { display: block; width: 100%; max-width: 500px; height: auto; margin-inline: auto; font-family: var(--texto); }
 .plano .local { cursor: pointer; }
 .plano .local .forma { fill: var(--blanco); stroke: var(--tinta); stroke-width: 1.6; stroke-linejoin: round; transition: fill 200ms ease; }
-.plano .local text { font-size: 13px; font-weight: 700; fill: var(--tinta); pointer-events: none; }
+.plano .local text { font-weight: 700; fill: var(--tinta); pointer-events: none; }
 .plano .local.cat-gastronomia .forma { fill: var(--amarillo-claro); }
 .plano .local.cat-entretenimiento .forma { fill: #FFE0D4; }
 .plano .local.is-tenue { opacity: 0.25; }
@@ -543,7 +543,7 @@ body.bloqueado { overflow: hidden; }
 .plano .local:focus { outline: none; }
 .plano .local:focus-visible .forma { stroke-width: 3.5; }
 .plano .pasillo { fill: none; }
-.plano .local text.nom { font-size: 9px; font-weight: 600; }
+.plano .local text.nom { font-weight: 600; } /* tamaños calculados por local en mapa.js */
 .plano .patio { fill: var(--crema, #FFF6EC); stroke: #E4D3C6; stroke-width: 2; stroke-dasharray: 6 5; }
 .plano .serv { stroke: none; }
 .plano .serv--banos { fill: var(--amarillo); }

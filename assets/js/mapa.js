@@ -46,7 +46,7 @@
     "35": R(259, 957, 374, 990), "36": R(271, 930, 374, 955), "37": R(331, 874, 371, 927),
     "38": [[262, 824], [262, 806], [270, 790], [285, 781], [300, 780], [371, 780], [371, 868], [299, 868], [299, 826]],
     "42": R(451, 879, 465, 902), "43": R(471, 770, 503, 828),
-    "44": R(563, 958, 593, 1000), "45": R(566, 1003, 597, 1028),
+    "44": R(560, 958, 592, 1000), "45": R(562, 1003, 595, 1028),
     "46": R(505, 788, 578, 842),
     "49": [[534, 1075], [556, 1058], [593, 1062], [593, 1092], [546, 1092]],
     "50": [[560, 1031], [598, 1031], [598, 1062], [556, 1062]],
@@ -98,6 +98,37 @@
     return g;
   }
 
+  // Nombres cortos para que entren en los locales chicos
+  var CORTO = { "pigmento": "Pigmento", "carrousel": "Carrousel", "365-kioscos": "365", "xl-extra-large": "XL", "cristobal-colon": "Colón", "betos-lomitos": "Betos" };
+  var ANCHO_LETRA = 0.56; // ancho medio de una letra, en proporción al tamaño de la fuente
+
+  // Número (como en el cartel) y, debajo, el nombre del local con el tamaño más grande que entre
+  function etiquetar(g, l, p, cx, cy) {
+    var num = l.ubicacion.local, nombre = CORTO[l.id] || l.nombre, pal = nombre.split(" ");
+    var fn = Math.min(13, p.h * 0.36, (p.w - 3) / (num.length * 0.62));
+    var libre = p.h - fn - 7, opciones = [];
+    // a) una línea horizontal
+    opciones.push({ tipo: "h", lineas: [nombre], f: Math.min(9, (p.w - 4) / (nombre.length * ANCHO_LETRA), libre) });
+    // b) dos líneas horizontales
+    if (pal.length > 1) {
+      var m = 1, mejor = 1e9;
+      for (var i = 1; i < pal.length; i++) { var a = pal.slice(0, i).join(" ").length, b = pal.slice(i).join(" ").length; if (Math.max(a, b) < mejor) { mejor = Math.max(a, b); m = i; } }
+      opciones.push({ tipo: "h", lineas: [pal.slice(0, m).join(" "), pal.slice(m).join(" ")], f: Math.min(9, (p.w - 4) / (mejor * ANCHO_LETRA), libre / 2.2) });
+    }
+    // c) vertical, a lo largo del local (locales angostos y altos)
+    if (p.h > p.w) opciones.push({ tipo: "v", lineas: [nombre], f: Math.min(9, (libre - 2) / (nombre.length * ANCHO_LETRA), (p.w - 3) * 0.8) });
+    var o = opciones.sort(function (x, y) { return y.f - x.f; })[0], f = Math.max(3.5, o.f);
+    if (o.tipo === "h") {
+      var alto = fn + 2 + o.lineas.length * f * 1.1, y = cy - alto / 2 + fn * 0.8;
+      g.appendChild(el("text", { class: "num", x: cx, y: y, "text-anchor": "middle", "font-size": fn.toFixed(1) }, num));
+      o.lineas.forEach(function (t, i) { g.appendChild(el("text", { class: "nom", x: cx, y: y + 2 + (i + 1) * f * 1.1, "text-anchor": "middle", "font-size": f.toFixed(1) }, t)); });
+    } else {
+      var yn = p.y + 3 + fn * 0.85, my = (yn + 3 + p.y + p.h) / 2;
+      g.appendChild(el("text", { class: "num", x: cx, y: yn, "text-anchor": "middle", "font-size": fn.toFixed(1) }, num));
+      g.appendChild(el("text", { class: "nom", x: cx, y: my + f * 0.35, "text-anchor": "middle", "font-size": f.toFixed(1), transform: "rotate(-90 " + cx.toFixed(1) + " " + my.toFixed(1) + ")" }, o.lineas[0]));
+    }
+  }
+
   function dibujar() {
     var ed = cor(EDIFICIO), pa = cor(FORMAS["54"]), bE = caja(ed), bP = caja(pa);
     var x0 = bE.x - 14, y0 = bP.y - 34, x1 = Math.max(bE.x + bE.w, bP.x + bP.w) + 14, y1 = bE.y + bE.h + 14;
@@ -113,7 +144,9 @@
 
     var ls = D.locales.filter(function (l) { return forma(l); });
     // El 53 (redondo, al fondo del pasillo) se dibuja encima de sus vecinos
-    ls.sort(function (a, b) { return (a.ubicacion.local === "53") - (b.ubicacion.local === "53"); });
+    // y el 51 (largo, a la derecha) primero, para que no tape los locales chicos que lo tocan
+    function orden(l) { return l.ubicacion.local === "53" ? 2 : l.ubicacion.local === "51" ? 0 : 1; }
+    ls.sort(function (a, b) { return orden(a) - orden(b); });
     ls.forEach(function (l) {
       var pts = cor(forma(l)), p = caja(pts), isla = esIsla(l);
       var g = el("g", { class: "local cat-" + l.categoria + (isla ? " es-isla" : ""), tabindex: "0", role: "button", "data-id": l.id, "aria-label": l.nombre + (isla ? ", isla" : ", local " + l.ubicacion.local) });
@@ -124,17 +157,13 @@
       g.appendChild(el("path", { class: "forma", d: d(pts) }));
       var cx = p.x + p.w / 2, cy = p.y + p.h / 2;
       if (l.ubicacion.local === "53") cy += 4;
+      if (l.ubicacion.local === "18") { var c18 = corregir([379, 545]); cx = c18[0]; cy = c18[1]; p = { x: cx - 16, y: cy - 14, w: 32, h: 28 }; } // debajo del baño
       if (isla) {
         // Isla: sin número, el nombre a lo largo de la isla
         var rot = p.h > p.w, largo = rot ? p.h : p.w, fs = Math.min(10, (largo - 6) / (l.nombre.length * 0.6));
         g.appendChild(el("text", { class: "nom", x: cx, y: cy + fs * 0.35, "text-anchor": "middle", "font-size": fs.toFixed(1), transform: rot ? "rotate(-90 " + cx + " " + cy + ")" : "" }, l.nombre));
       } else {
-        // Siempre el número, como en el cartel; el nombre solo si entra
-        var num = l.ubicacion.local, f = Math.min(13, p.h * 0.62, (p.w - 3) / (num.length * 0.62));
-        var nombre = l.nombre.length > 14 ? l.nombre.split(" ").pop() : l.nombre;
-        var conNombre = p.w >= nombre.length * 6 + 10 && p.h >= 38;
-        g.appendChild(el("text", { class: "num", x: cx, y: cy + (conNombre ? -2 : f * 0.36), "text-anchor": "middle", "font-size": f.toFixed(1) }, num));
-        if (conNombre) g.appendChild(el("text", { class: "nom", x: cx, y: cy + 12, "text-anchor": "middle" }, nombre));
+        etiquetar(g, l, p, cx, cy);
       }
       svg.appendChild(g);
     });
