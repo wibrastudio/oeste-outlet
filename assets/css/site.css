@@ -250,7 +250,9 @@ body.menu-abierto .top { color: var(--tinta); background: transparent; box-shado
 .hoja { transform-box: fill-box; transition: transform 500ms var(--ease-out); }
 .hero__trebol .hoja { transform-origin: var(--o, center); }
 @media (hover: hover) and (pointer: fine) {
-  .hero__trebol .hoja-foto:hover { transform: scale(1.035); }
+  /* La hoja no se mueve (el trébol queda unido): solo la foto hace un zoom suave dentro de su recorte */
+  .hero__trebol .hoja-foto image { transform-box: fill-box; transform-origin: center; transition: transform 700ms var(--ease-out); }
+  .hero__trebol .hoja-foto:hover image { transform: scale(1.05); }
 }
 
 /* Entrada de la home (una sola vez) */
