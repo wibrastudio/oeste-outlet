@@ -16,6 +16,7 @@
     aConfirmar:  true,                   // horarios/ubicación de muestra hasta que el cliente los cargue
     destacado:   true,                   // aparece en la home
     logo:        "assets/img/logos/nike.svg", // opcional; sin logo se muestra un monograma provisorio
+    logoEscala:  1.4,                    // opcional; agranda el logo dentro del recuadro (1 = tamaño equilibrado)
     logoColor:   "blanco"                // opcional; "blanco" = logo blanco sin fondo, "blanco-con-fondo" = logo blanco sobre un fondo de color. Los dos se muestran en negro sobre blanco
   }
 */
@@ -98,7 +99,7 @@
       L("ver", "Ver", "moda", null, "PB", "34", H.tiendas, { logo: "assets/img/logos/ver.png" }),
       L("selu", "Selú", "moda", null, "PB", "17", H.tiendas, { logo: "assets/img/logos/selu.png" }),
       L("rusty", "Rusty", "moda", null, "PB", "12", H.tiendas, { destacado: true, logo: "assets/img/logos/rusty.png" }),
-      L("cristobal-colon", "Cristóbal Colón", "moda", null, "PB", "15", H.tiendas, { logo: "assets/img/logos/cristobal-colon.png" }),
+      L("cristobal-colon", "Cristóbal Colón", "moda", null, "PB", "15", H.tiendas, { logo: "assets/img/logos/cristobal-colon.png", logoEscala: 1.4 }),
       L("enzo", "Enzo", "moda", null, "PB", "18", H.tiendas, { logo: "assets/img/logos/enzo.png", logoColor: "blanco-con-fondo" }),
       L("kevingston", "Kevingston", "moda", null, "PB", "25", H.tiendas, { destacado: true, logo: "assets/img/logos/kevingston.png" }),
       L("stone", "Stone", "moda", null, "PB", "a confirmar", H.tiendas, { logo: "assets/img/logos/stone.png", logoColor: "blanco" }), // no figura en el cartel del shopping

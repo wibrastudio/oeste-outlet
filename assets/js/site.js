@@ -209,7 +209,7 @@
   }
   function logoHTML(l, tam) {
     var cls = "marca-logo" + (tam ? " marca-logo--" + tam : "") + (l.logoColor === "blanco" ? " marca-logo--invertido" : l.logoColor === "blanco-con-fondo" ? " marca-logo--negativo" : "");
-    if (l.logo) return '<span class="' + cls + '"><img src="' + esc(l.logo) + '" alt=""' + (tam ? "" : ' loading="lazy"') + ' decoding="async"></span>';
+    if (l.logo) return '<span class="' + cls + '"><img src="' + esc(l.logo) + '" alt=""' + (l.logoEscala ? ' data-escala="' + l.logoEscala + '"' : "") + (tam ? "" : ' loading="lazy"') + ' decoding="async"></span>';
     return '<span class="' + cls + ' marca-logo--txt" data-cat="' + esc(l.categoria) + '" aria-hidden="true">' + esc(iniciales(l.nombre)) + "</span>";
   }
   // Equilibrio óptico: todos los logos ocupan una superficie parecida dentro del recuadro
@@ -217,7 +217,8 @@
   function equilibrarLogo(img) {
     var r = img.naturalWidth / img.naturalHeight; if (!r) return;
     var ALTO = 0.6, AREA = 0.25; // recuadro interno de 1 x 0.6
-    var w = Math.min(1, Math.sqrt(AREA * r), ALTO * r);
+    var escala = +img.getAttribute("data-escala") || 1; // logoEscala en los datos: agranda un logo puntual
+    var w = Math.min(1, ALTO * r, Math.sqrt(AREA * r) * escala);
     img.style.width = (w * 100).toFixed(1) + "%";
   }
   document.addEventListener("load", function (e) {
