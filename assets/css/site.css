@@ -154,9 +154,11 @@ input { caret-color: var(--naranja); }
 
 /* Estado abierto / cerrado */
 .estado { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.9375rem; white-space: nowrap; }
-.estado::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--rojo); flex: none; }
-.estado[data-abierto="true"]::before { background: var(--verde); opacity: 1; box-shadow: 0 0 0 4px color-mix(in srgb, var(--verde) 25%, transparent); }
-.estado[data-pronto="true"]::before { background: var(--amarillo); opacity: 1; }
+/* Punto de estado con halo, mismo tratamiento en los tres: cerrado rojo, abierto verde, por cerrar amarillo */
+.estado { --punto: var(--rojo); }
+.estado[data-abierto="true"] { --punto: var(--verde); }
+.estado[data-pronto="true"] { --punto: var(--amarillo); }
+.estado::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--punto); box-shadow: 0 0 0 4px color-mix(in srgb, var(--punto) 25%, transparent); flex: none; }
 
 /* Buscador */
 .buscador { position: relative; width: 100%; max-width: 640px; }
