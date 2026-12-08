@@ -1,60 +1,15 @@
 <!doctype html>
-<html lang="es-AR" data-type="place">
+<html lang="es-AR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- La sección pasó a llamarse Promociones: esta página solo redirige los links viejos (conserva el #promo-…) -->
 <title>Promociones · Oeste Outlet</title>
-<meta name="description" content="Promociones vigentes, ofertas por marca, beneficios con tarjeta y campañas especiales de Oeste Outlet.">
-<meta name="theme-color" content="#EB4825">
-<meta property="og:title" content="Promociones · Oeste Outlet">
-<meta property="og:image" content="assets/img/levis.jpg">
-<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/anton-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=20261208055618">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="promociones.html">
+<script>location.replace("promociones.html" + location.search + location.hash);</script>
+<meta http-equiv="refresh" content="0; url=promociones.html">
 </head>
-<body data-header="blanco">
-<main id="contenido">
-  <section class="cabecera g-naranja cabecera--foto" aria-labelledby="titulo">
-    <div class="cabecera__trebol" aria-hidden="true"><img src="assets/img/levis.jpg" alt="" width="1024" height="576"></div>
-    <div class="wrap">
-      <h1 class="d1" id="titulo">Promociones</h1>
-      <p class="lead">Precio de outlet todos los días, y encima campañas, beneficios con tarjeta y ofertas de cada marca.</p>
-    </div>
-  </section>
-
-  <section class="sec g-hueso" aria-labelledby="t-vigentes">
-    <div class="wrap">
-      <div class="sec__cabeza sec__cabeza--fila">
-        <div style="display:grid;gap:16px">
-          <h2 class="d2" id="t-vigentes">Vigentes ahora</h2>
-          <span class="muestra" style="justify-self:start" data-aviso-ejemplo>Contenido de ejemplo · se reemplaza desde el administrador</span>
-        </div>
-        <div class="chips" id="filtro-promos" role="group" aria-label="Filtrar promociones"></div>
-      </div>
-      <div class="promos" id="promos-todas" data-render="promos"></div>
-    </div>
-  </section>
-
-  <section class="sec g-blanco" aria-labelledby="t-marca">
-    <div class="wrap dos">
-      <div style="display:grid;gap:24px;justify-items:start">
-        <h2 class="d2" id="t-marca">Ofertas por marca</h2>
-        <p class="lead">Cada local publica sus propias ofertas. Buscá tu marca y mirá su ficha.</p>
-        <form class="buscador" role="search" action="marcas.html" autocomplete="off">
-          <label class="sr-only" for="q-desc">Buscar una marca</label>
-          <div class="buscador__campo">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.6-4.6"/></svg>
-            <input id="q-desc" name="q" type="search" placeholder="Buscá una marca" role="combobox" aria-expanded="false" aria-controls="sug-desc" aria-autocomplete="list">
-            <button class="btn" type="submit"><span>Buscar</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-          </div>
-          <div class="sugerencias" id="sug-desc" role="listbox" aria-label="Marcas sugeridas" hidden></div>
-        </form>
-      </div>
-      <div class="foto-r" style="aspect-ratio:4/3"><img src="assets/img/pasillo.jpg" alt="Pasillo de Oeste Outlet con locales de Rouge y Cheeky y gente recorriendo" loading="lazy" width="1024" height="576"></div>
-    </div>
-  </section>
-</main>
-<script src="assets/js/data.js?v=20261208053640"></script>
-<script src="assets/js/site.js?v=20261208060357"></script>
+<body>
+<p><a href="promociones.html">Ir a Promociones</a></p>
 </body>
 </html>
