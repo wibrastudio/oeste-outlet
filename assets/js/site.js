@@ -274,12 +274,16 @@
     var esLink = el.hasAttribute("data-links");
     el.innerHTML = D.promos.slice(0, lim).map(function (p) {
       var tag = esLink ? "a" : "article";
-      var marcas = (p.marcas || []).map(function (id) { var l = local(id); return l ? l.nombre : ""; }).filter(Boolean).join(", ");
+      var ls = (p.marcas || []).map(local).filter(Boolean);
       var vig = p.vigencia || (p.hasta ? "hasta el " + p.hasta.split("-").reverse().slice(0, 2).join("/") : "a confirmar");
+      // Logos de las marcas adheridas al pie, chicos (máximo 6 y "+N")
+      var logos = ls.length ? '<div class="promo__logos"><span class="sr-only">Marcas: ' + esc(ls.map(function (l) { return l.nombre; }).join(", ")) + "</span>" +
+        ls.slice(0, 6).map(function (l) { return logoHTML(l, "promo").replace('<span class="', '<span title="' + esc(l.nombre) + '" class="'); }).join("") +
+        (ls.length > 6 ? '<span class="promo__mas" aria-hidden="true">+' + (ls.length - 6) + "</span>" : "") + "</div>" : "";
       return "<" + tag + ' class="promo promo--' + p.color + '" id="promo-' + p.id + '" data-tipo="' + esc(p.tipo) + '"' + (esLink ? ' href="descuentos.html#promo-' + p.id + '"' : "") + ">" +
         '<span class="promo__hoja" aria-hidden="true"></span>' +
         '<div style="display:grid;gap:18px"><h3 class="d3">' + esc(p.titulo) + "</h3><p>" + esc(p.detalle) + "</p></div>" +
-        '<div class="promo__pie"><span>' + esc(marcas ? marcas + " · " + vig.charAt(0).toUpperCase() + vig.slice(1) : "Vigencia: " + vig) + "</span>" + (p.ejemplo ? '<span class="muestra">Ejemplo · a confirmar</span>' : "") + "</div></" + tag + ">";
+        '<div class="promo__base"><div class="promo__pie"><span>Vigencia: ' + esc(vig) + "</span>" + (p.ejemplo ? '<span class="muestra">Ejemplo · a confirmar</span>' : "") + "</div>" + logos + "</div></" + tag + ">";
     }).join("");
   }
   function renderAbiertos() {

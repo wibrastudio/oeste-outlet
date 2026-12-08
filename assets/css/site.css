@@ -324,7 +324,12 @@ body.menu-abierto .top { color: var(--tinta); background: transparent; box-shado
 .promo p { max-width: 36ch; font-weight: 500; }
 .promo__pie { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-weight: 700; font-size: 0.9375rem; }
 .promo__hoja { position: absolute; z-index: -1; width: 62%; aspect-ratio: 1; right: -14%; top: -18%; background: currentColor; opacity: 0.12; -webkit-mask: var(--trebol) center / contain no-repeat; mask: var(--trebol) center / contain no-repeat; transition: transform 700ms var(--ease-out); }
-.promo--naranja { background: var(--naranja); color: var(--tinta); }
+.promo__base { display: grid; gap: 16px; }
+.promo__logos { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.promo .marca-logo--promo { width: 64px; padding: 5px 8px; border: 0; border-radius: 12px; }
+.promo .marca-logo--promo.marca-logo--txt { font-size: 0.95rem; border: 0; background: var(--blanco); }
+.promo__mas { display: grid; place-items: center; height: 40px; padding: 0 12px; border-radius: 12px; background: color-mix(in srgb, currentColor 14%, transparent); font-weight: 800; font-size: 0.875rem; }
+.promo--naranja { background: var(--naranja); color: var(--blanco); }
 .promo--naranja .d3 { color: var(--blanco); }
 .promo--amarillo { background: var(--amarillo); color: var(--tinta); }
 .promo--tinta { background: var(--tinta); color: var(--blanco); }
