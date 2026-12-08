@@ -119,7 +119,7 @@
   /* ---------- Header, menú y footer ---------- */
   var PAGINAS = [
     ["marcas.html", "Marcas y locales"],
-    ["descuentos.html", "Descuentos"],
+    ["descuentos.html", "Promociones"],
     ["gastronomia.html", "Gastronomía"],
     ["entretenimiento.html", "Entretenimiento"],
     ["mapa.html", "Mapa"],
@@ -181,7 +181,7 @@
       '<p class="pie__bajada">' + esc(D.centro.bajada) + ".</p>" +
       '<a class="pie__dir" href="' + esc(D.centro.mapsUrl) + '" target="_blank" rel="noopener">' + I.pin + "<span>" + esc(D.centro.direccion) + "<br>" + esc(D.centro.zona) + '</span><span class="sr-only"> (abre Google Maps)</span></a></div>' +
       '<div><h2>Visitá</h2><ul><li><a href="marcas.html">Marcas y locales</a></li><li><a href="gastronomia.html">Gastronomía</a></li><li><a href="entretenimiento.html">Entretenimiento</a></li><li><a href="mapa.html">Mapa del shopping</a></li></ul></div>' +
-      '<div><h2>Información</h2><ul><li><a href="descuentos.html">Descuentos</a></li><li><a href="preguntas.html">Preguntas frecuentes</a></li><li><a href="contacto.html">Contacto</a></li><li><a href="contacto.html#llegar">Cómo llegar</a></li></ul></div>' +
+      '<div><h2>Información</h2><ul><li><a href="descuentos.html">Promociones</a></li><li><a href="preguntas.html">Preguntas frecuentes</a></li><li><a href="contacto.html">Contacto</a></li><li><a href="contacto.html#llegar">Cómo llegar</a></li></ul></div>' +
       '<div><h2>Seguinos</h2><ul>' + D.centro.redes.map(function (r) { return '<li><a class="pie__red" href="' + esc(r.url) + '" rel="noopener" target="_blank" aria-label="' + esc(r.red) + " " + esc(r.usuario) + '">' + (r.red === "Instagram" ? I.ig : "") + "<span>" + esc(r.usuario.replace(/^@/, "")) + "</span></a></li>"; }).join("") + "</ul></div>" +
       '</div><div class="pie__legal"><span>© 2026 Oeste Outlet</span><span>Horarios, ubicaciones y promociones marcados como muestra se confirman con cada local.</span><a class="pie__credito" href="https://www.instagram.com/wibrastudio" target="_blank" rel="noopener">Sitio web desarrollado por <b>WIBRA STUDIO</b></a></div>' +
       '<p class="pie__lema revela-lema" aria-hidden="true">' + "Todo tuyo.".split("").map(function (ch, i) { return '<span style="--i:' + i + '">' + (ch === " " ? "&nbsp;" : ch) + "</span>"; }).join("") + "</p></div>";
@@ -441,7 +441,7 @@
     porHash();
   }
 
-  /* ---------- Descuentos: filtro por tipo ---------- */
+  /* ---------- Promociones: filtro por tipo ---------- */
   function montarFiltroPromos() {
     // El aviso general de "contenido de ejemplo" se va cuando hay al menos una promo real
     var hayReales = D.promos.some(function (p) { return !p.ejemplo; });
