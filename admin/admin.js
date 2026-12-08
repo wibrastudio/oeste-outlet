@@ -96,7 +96,8 @@
     },
     verificar: function () {
       if (LOCAL) return Promise.resolve(true);
-      return API.pedir("GET", "").then(function (r) { if (!r.permissions || !r.permissions.push) { var e = new Error("La clave no tiene permiso para modificar el sitio"); e.status = 403; throw e; } return true; });
+      // r.permissions son los de la cuenta, no los de la clave: se prueba escribir un blob suelto (no cambia el sitio)
+      return API.pedir("GET", "").then(function () { return API.pedir("POST", "/git/blobs", { content: "verificacion", encoding: "utf-8" }); }).then(function () { return true; });
     },
     leerDatos: function () {
       if (LOCAL) return fetch("../" + RUTA_DATOS + "?t=" + Date.now()).then(function (r) { return r.text(); }).then(function (t) { return { texto: t, sha: "local" }; });
