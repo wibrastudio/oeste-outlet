@@ -279,7 +279,7 @@
       return "<" + tag + ' class="promo promo--' + p.color + '" id="promo-' + p.id + '" data-tipo="' + esc(p.tipo) + '"' + (esLink ? ' href="descuentos.html#promo-' + p.id + '"' : "") + ">" +
         '<span class="promo__hoja" aria-hidden="true"></span>' +
         '<div style="display:grid;gap:18px"><h3 class="d3">' + esc(p.titulo) + "</h3><p>" + esc(p.detalle) + "</p></div>" +
-        '<div class="promo__pie"><span>' + esc(marcas || "Vigencia: " + vig) + "</span>" + (p.ejemplo ? '<span class="muestra">Ejemplo · a confirmar</span>' : "") + "</div></" + tag + ">";
+        '<div class="promo__pie"><span>' + esc(marcas ? marcas + " · " + vig.charAt(0).toUpperCase() + vig.slice(1) : "Vigencia: " + vig) + "</span>" + (p.ejemplo ? '<span class="muestra">Ejemplo · a confirmar</span>' : "") + "</div></" + tag + ">";
     }).join("");
   }
   function renderAbiertos() {
