@@ -56,15 +56,16 @@
           <defs>
             <!-- Misma hoja que el logo oficial (escalada): las cuatro se tocan en el centro, sin separación -->
             <path id="hoja-logo" d="M0 0L15.25-15.25L19.56-21.82A13 13 0 0 0 0-38.95A13 13 0 0 0-19.56-21.82L-15.25-15.25Z"/>
-            <clipPath id="clip-der"><use href="#hoja-logo" transform="rotate(135) scale(2.17)"/></clipPath>
+            <clipPath id="clip-arriba"><use href="#hoja-logo" transform="rotate(45) scale(2.17)"/></clipPath>
             <clipPath id="clip-abajo"><use href="#hoja-logo" transform="rotate(225) scale(2.17)"/></clipPath>
           </defs>
           <!-- Trébol en X, como el del logo. El tallo va primero para nacer debajo de la hoja con foto de la izquierda -->
           <g class="hoja-in" style="--i:4;--o:50% 0%"><path d="M-14 58C-15 92-20 114-44 136" fill="none" stroke="#EB4825" stroke-width="14" stroke-linecap="round"/></g>
-          <g class="hoja-in" style="--i:0;--o:0% 100%"><use href="#hoja-logo" fill="#EB4825" transform="rotate(45) scale(2.17)"/></g>
-          <g class="hoja-in" style="--i:1;--o:0% 0%"><g class="hoja hoja-foto" style="--o:0% 0%"><g clip-path="url(#clip-der)"><image href="assets/img/fachada-fila.jpg" x="-20" y="-20" width="120" height="120" preserveAspectRatio="xMidYMid slice"/></g></g></g>
+          <!-- Fotos en diagonal (arriba a la derecha y abajo a la izquierda), hojas naranjas en la otra diagonal -->
+          <g class="hoja-in" style="--i:0;--o:0% 100%"><g class="hoja hoja-foto" style="--o:0% 100%"><g clip-path="url(#clip-arriba)"><image href="assets/img/fachada-fila.jpg" x="-20" y="-100" width="120" height="120" preserveAspectRatio="xMidYMid slice"/></g></g></g>
+          <g class="hoja-in" style="--i:1;--o:0% 0%"><use href="#hoja-logo" fill="#EB4825" transform="rotate(135) scale(2.17)"/></g>
           <g class="hoja-in" style="--i:2;--o:100% 0%"><g class="hoja hoja-foto" style="--o:100% 0%"><g clip-path="url(#clip-abajo)"><image href="assets/img/inauguracion-pasillo.jpg" x="-100" y="-20" width="120" height="120" preserveAspectRatio="xMidYMid slice"/></g></g></g>
-          <g class="hoja-in" style="--i:3;--o:100% 100%"><rect x="-1.5" y="-45" width="3" height="45" fill="#EB4825"/><use href="#hoja-logo" fill="#EB4825" transform="rotate(315) scale(2.17)"/></g>
+          <g class="hoja-in" style="--i:3;--o:100% 100%"><use href="#hoja-logo" fill="#EB4825" transform="rotate(315) scale(2.17)"/></g>
         </svg>
       </div>
     </div>
