@@ -1,7 +1,35 @@
 /* Oeste Outlet — comportamiento compartido */
 (function () {
   "use strict";
+  /* Vista previa del panel (/admin/): con ?borrador se muestra el borrador guardado en este navegador, sin publicar */
+  try {
+    if (/[?&]borrador\b/.test(location.search)) {
+      var borr = JSON.parse(localStorage.getItem("oeste-admin-borrador") || "null");
+      if (borr && borr.datos) {
+        var subidas = borr.subidas || {};
+        borr.datos.locales.forEach(function (l) { if (l.logo && subidas[l.logo]) l.logo = subidas[l.logo]; });
+        window.OESTE = borr.datos;
+        document.addEventListener("DOMContentLoaded", function () {
+          var av = document.createElement("div");
+          av.textContent = "Vista previa del borrador · todavía no está publicado";
+          av.style.cssText = "position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;background:#1C1714;color:#fff;font:700 14px/1 Figtree,system-ui,sans-serif;padding:12px 18px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.25)";
+          document.body.appendChild(av);
+        });
+        // Los links internos mantienen la vista previa
+        document.addEventListener("click", function (e) {
+          var a = e.target.closest && e.target.closest("a[href]"); if (!a) return;
+          var h = a.getAttribute("href");
+          if (/^[a-z-]+\.html/.test(h) && h.indexOf("borrador") < 0) a.setAttribute("href", h.replace(/^([^#?]+)(\?[^#]*)?/, function (m, p, q) { return p + (q ? q + "&" : "?") + "borrador"; }));
+        }, true);
+      }
+    }
+  } catch (e) {}
   var D = window.OESTE;
+  // Promos: las ocultas o vencidas (fecha "hasta" pasada) no se muestran
+  (function () {
+    var hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+    D.promos = (D.promos || []).filter(function (p) { return !p.oculta && !(p.hasta && new Date(p.hasta + "T23:59:59") < hoy); });
+  })();
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
 
@@ -246,11 +274,12 @@
     var esLink = el.hasAttribute("data-links");
     el.innerHTML = D.promos.slice(0, lim).map(function (p) {
       var tag = esLink ? "a" : "article";
-      var marcas = p.marcas.map(function (id) { var l = local(id); return l ? l.nombre : ""; }).filter(Boolean).join(", ");
+      var marcas = (p.marcas || []).map(function (id) { var l = local(id); return l ? l.nombre : ""; }).filter(Boolean).join(", ");
+      var vig = p.vigencia || (p.hasta ? "hasta el " + p.hasta.split("-").reverse().slice(0, 2).join("/") : "a confirmar");
       return "<" + tag + ' class="promo promo--' + p.color + '" id="promo-' + p.id + '" data-tipo="' + esc(p.tipo) + '"' + (esLink ? ' href="descuentos.html#promo-' + p.id + '"' : "") + ">" +
         '<span class="promo__hoja" aria-hidden="true"></span>' +
         '<div style="display:grid;gap:18px"><h3 class="d3">' + esc(p.titulo) + "</h3><p>" + esc(p.detalle) + "</p></div>" +
-        '<div class="promo__pie"><span>' + esc(marcas || "Vigencia: " + p.vigencia) + "</span>" + (p.ejemplo ? '<span class="muestra">Ejemplo · a confirmar</span>' : "") + "</div></" + tag + ">";
+        '<div class="promo__pie"><span>' + esc(marcas || "Vigencia: " + vig) + "</span>" + (p.ejemplo ? '<span class="muestra">Ejemplo · a confirmar</span>' : "") + "</div></" + tag + ">";
     }).join("");
   }
   function renderAbiertos() {

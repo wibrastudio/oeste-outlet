@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel · Oeste Outlet</title>
+<meta name="theme-color" content="#1C1714">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/anton-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="admin.css?v=1">
+</head>
+<body>
+
+<!-- Ingreso -->
+<section class="ingreso" id="ingreso" hidden>
+  <div class="ingreso__trebol" aria-hidden="true"></div>
+  <form class="ingreso__caja" id="form-ingreso" autocomplete="off">
+    <a class="marca" href="../index.html"><span class="marca__trebol" aria-hidden="true"></span>Oeste Outlet</a>
+    <h1 class="ingreso__titulo">Panel de administración</h1>
+    <p>Desde acá cargás locales, horarios y promos. Los cambios se publican en el sitio en uno o dos minutos.</p>
+    <label class="campo">
+      <span>Clave de acceso</span>
+      <input type="password" id="token" required spellcheck="false" placeholder="github_pat_…">
+    </label>
+    <label class="check"><input type="checkbox" id="recordar" checked> Recordarme en este navegador</label>
+    <p class="error" id="error-ingreso" role="alert" hidden></p>
+    <button class="btn btn--naranja" type="submit">Ingresar</button>
+    <details class="ayuda">
+      <summary>¿Cómo consigo la clave?</summary>
+      <ol>
+        <li>Entrá a GitHub con la cuenta dueña del sitio y abrí <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Fine-grained tokens → Generate new token</a>.</li>
+        <li>Nombre: <b>Panel Oeste Outlet</b>. Vencimiento: hasta un año.</li>
+        <li>En <b>Repository access</b> elegí <b>Only select repositories</b> y marcá <b>oeste-outlet</b>.</li>
+        <li>En <b>Permissions → Repository permissions</b> poné <b>Contents</b> en <b>Read and write</b>.</li>
+        <li>Generá la clave, copiala y pegala acá. GitHub la muestra una sola vez.</li>
+      </ol>
+      <p>La clave queda guardada solo en este navegador. No la compartas: con ella se puede modificar el sitio.</p>
+    </details>
+  </form>
+</section>
+
+<!-- Panel -->
+<div class="app" id="app" hidden>
+  <aside class="lateral">
+    <a class="marca marca--clara" href="../index.html" target="_blank" rel="noopener"><span class="marca__trebol" aria-hidden="true"></span>Oeste Outlet</a>
+    <nav class="nav" aria-label="Secciones del panel">
+      <button type="button" data-vista="locales" aria-current="true">Locales<span class="nav__n" id="n-locales"></span></button>
+      <button type="button" data-vista="promos">Promociones<span class="nav__n" id="n-promos"></span></button>
+      <button type="button" data-vista="shopping">Shopping</button>
+      <button type="button" data-vista="categorias">Categorías<span class="nav__n" id="n-categorias"></span></button>
+    </nav>
+    <div class="publicar" id="publicar">
+      <p class="publicar__estado" id="estado-cambios">Todo publicado</p>
+      <button class="btn btn--linea-clara" type="button" id="btn-previa">Vista previa</button>
+      <button class="btn btn--naranja" type="button" id="btn-publicar" disabled>Publicar cambios</button>
+      <button class="link-boton" type="button" id="btn-descartar" hidden>Descartar cambios</button>
+    </div>
+    <button class="link-boton lateral__salir" type="button" id="btn-salir">Salir</button>
+  </aside>
+
+  <main class="principal" id="principal" tabindex="-1"></main>
+</div>
+
+<!-- Editor lateral -->
+<div class="velo" id="velo" hidden></div>
+<section class="hoja" id="hoja" role="dialog" aria-modal="true" aria-labelledby="hoja-titulo" hidden>
+  <header class="hoja__cab">
+    <h2 class="hoja__titulo" id="hoja-titulo"></h2>
+    <button class="cerrar" type="button" id="hoja-cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </header>
+  <form class="hoja__cuerpo" id="hoja-form" novalidate></form>
+  <footer class="hoja__pie">
+    <button class="btn btn--borrar" type="button" id="hoja-borrar">Eliminar</button>
+    <span class="hoja__espacio"></span>
+    <button class="btn btn--linea" type="button" id="hoja-cancelar">Cancelar</button>
+    <button class="btn btn--tinta" type="submit" form="hoja-form" id="hoja-guardar">Guardar</button>
+  </footer>
+</section>
+
+<!-- Confirmaciones -->
+<dialog class="dialogo" id="dialogo">
+  <form method="dialog">
+    <h2 id="dialogo-titulo"></h2>
+    <p id="dialogo-texto"></p>
+    <div class="dialogo__acciones">
+      <button class="btn btn--linea" value="no" id="dialogo-no">Cancelar</button>
+      <button class="btn btn--naranja" value="si" id="dialogo-si">Aceptar</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+<script src="admin.js?v=1"></script>
+</body>
+</html>
