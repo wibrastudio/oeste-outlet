@@ -2427,6 +2427,16 @@ window.OESTE = {
   ],
   "promos": [
     {
+      "id": "prueba-del-panel",
+      "tipo": "Campaña",
+      "titulo": "Prueba del panel",
+      "detalle": "Promo de prueba: está oculta y se borra enseguida.",
+      "marcas": [],
+      "vigencia": "",
+      "color": "naranja",
+      "oculta": true
+    },
+    {
       "id": "temporada",
       "ejemplo": true,
       "tipo": "Campaña",
