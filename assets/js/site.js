@@ -439,6 +439,9 @@
 
   /* ---------- Descuentos: filtro por tipo ---------- */
   function montarFiltroPromos() {
+    // El aviso general de "contenido de ejemplo" se va cuando hay al menos una promo real
+    var hayReales = D.promos.some(function (p) { return !p.ejemplo; });
+    $$("[data-aviso-ejemplo]").forEach(function (el) { el.hidden = hayReales; });
     var chips = $("#filtro-promos"), grid = $("#promos-todas"); if (!chips || !grid) return;
     var tipos = [];
     D.promos.forEach(function (p) { if (tipos.indexOf(p.tipo) < 0) tipos.push(p.tipo); });
