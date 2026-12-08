@@ -26,7 +26,6 @@
     ["Juegos (11 a 22)", semana("11:00", "22:00", ["11:00", "23:00"], ["10:00", "22:00"])],
     ["De lunes a sábado (10 a 21)", semana("10:00", "21:00", null, null)]
   ];
-  var TIPOS_PROMO = ["Campaña", "Por marca", "Beneficio", "Patio gastronómico", "Entretenimiento"];
   var COLORES_PROMO = [["naranja", "Naranja"], ["amarillo", "Amarillo"], ["tinta", "Negro"]];
   var COLORES_LOGO = [["", "Normal (se ve tal cual)"], ["blanco", "Es blanco y sin fondo (se muestra en negro)"], ["blanco-con-fondo", "Es blanco sobre un fondo de color (se muestra en negro)"]];
 
@@ -60,6 +59,18 @@
   function unico(base, lista, actual) { var id = base, n = 2; while (lista.some(function (x) { return x.id === id && x !== actual; })) id = base + "-" + n++; return id; }
   function cat(id) { return st.datos.categorias.filter(function (c) { return c.id === id; })[0] || { id: id, nombre: id, corto: id }; }
   function local(id) { return st.datos.locales.filter(function (l) { return l.id === id; })[0]; }
+  // Igual que en el sitio: las categorías elegidas; si no hay, las de las marcas; sin ninguna, "general" (todo el shopping)
+  function catsPromo(p) {
+    if (p.categorias && p.categorias.length) return p.categorias.slice();
+    var cs = [];
+    (p.marcas || []).forEach(function (id) { var l = local(id); if (l && cs.indexOf(l.categoria) < 0) cs.push(l.categoria); });
+    return cs.length ? cs : ["general"];
+  }
+  function nombreCat(id) {
+    if (id === "general") return "Todo el shopping";
+    var c = st.datos.categorias.filter(function (x) { return x.id === id; })[0];
+    return c ? c.nombre : id;
+  }
   function rutaImg(p) { if (!p) return ""; if (st.subidas[p]) return st.subidas[p]; if (st.recientes[p]) return st.recientes[p]; return /^(data:|https?:)/.test(p) ? p : "../" + p; }
   function plantaTxt(p) { return p === "PA" ? "Primer piso" : "Planta baja"; }
   function fechaTxt(f) { return f ? f.split("-").reverse().join("/") : ""; }
@@ -517,7 +528,7 @@
           '<span class="promo__orden">' +
           '<button type="button" data-accion="mover-promo" data-dir="-1" data-id="' + esc(p.id) + '" aria-label="Subir"' + (i === 0 ? " disabled" : "") + ">" + I.arriba + "</button>" +
           '<button type="button" data-accion="mover-promo" data-dir="1" data-id="' + esc(p.id) + '" aria-label="Bajar"' + (i === P.length - 1 ? " disabled" : "") + ">" + I.abajo + "</button></span>" +
-          '<span class="promo__tipo">' + esc(p.tipo) + "</span><h2 class=\"promo__titulo\">" + esc(p.titulo) + '</h2><p class="promo__detalle">' + esc(p.detalle) + "</p>" +
+          '<span class="promo__tipo">' + esc(catsPromo(p).map(nombreCat).join(" · ")) + "</span><h2 class=\"promo__titulo\">" + esc(p.titulo) + '</h2><p class="promo__detalle">' + esc(p.detalle) + "</p>" +
           '<span class="promo__pie">' + (marcas.length ? '<span class="etiqueta">' + esc(marcas.slice(0, 3).join(", ") + (marcas.length > 3 ? " y " + (marcas.length - 3) + " más" : "")) + "</span>" : "") +
           (p.vigencia ? '<span class="etiqueta">' + esc(p.vigencia) + "</span>" : "") + (p.hasta ? '<span class="etiqueta">Hasta el ' + fechaTxt(p.hasta) + "</span>" : "") +
           (p.ejemplo ? '<span class="etiqueta">Ejemplo</span>' : "") + (p.oculta ? '<span class="etiqueta">Oculta</span>' : "") + (promoVencida(p) ? '<span class="etiqueta">Vencida</span>' : "") + "</span></div>";
@@ -530,18 +541,19 @@
   }
   function abrirPromo(id) {
     var p = id ? st.datos.promos.filter(function (x) { return x.id === id; })[0] : null, nuevo = !p;
-    p = p || { id: "", tipo: "Campaña", titulo: "", detalle: "", marcas: [], vigencia: "", color: "naranja" };
+    p = p || { id: "", titulo: "", detalle: "", marcas: [], vigencia: "", color: "naranja" };
     st.editor = { tipo: "promo", id: id };
-    var tipos = TIPOS_PROMO.slice(); st.datos.promos.forEach(function (x) { if (tipos.indexOf(x.tipo) < 0) tipos.push(x.tipo); });
+    var elegidas = p.categorias || [];
     var html =
       '<div class="bloque"><h3 class="bloque__titulo">Contenido</h3>' +
       campo("Título", txt("titulo", p.titulo, ' required maxlength="60" placeholder="Ej: Semana del deporte"')) +
       campo("Detalle", '<textarea name="detalle" maxlength="220" placeholder="Qué incluye y cómo se aprovecha">' + esc(p.detalle) + "</textarea>") +
-      '<div class="dos">' + campo("Tipo", txt("tipo", p.tipo, ' list="tipos-promo" maxlength="30"') + '<datalist id="tipos-promo">' + tipos.map(function (t) { return '<option value="' + esc(t) + '">'; }).join("") + "</datalist>", "Sirve para filtrar en Descuentos.") +
-      campo("Color", '<div class="colores">' + COLORES_PROMO.map(function (c) { return '<label class="color" title="' + c[1] + '"><input type="radio" name="color" value="' + c[0] + '"' + ((p.color || "naranja") === c[0] ? " checked" : "") + ' aria-label="' + c[1] + '"><span style="background:var(--' + c[0] + ')"></span></label>'; }).join("") + "</div>") + "</div></div>" +
+      campo("Color", '<div class="colores">' + COLORES_PROMO.map(function (c) { return '<label class="color" title="' + c[1] + '"><input type="radio" name="color" value="' + c[0] + '"' + ((p.color || "naranja") === c[0] ? " checked" : "") + ' aria-label="' + c[1] + '"><span style="background:var(--' + c[0] + ')"></span></label>'; }).join("") + "</div>") + "</div>" +
       '<div class="bloque"><h3 class="bloque__titulo">Marcas adheridas</h3><p class="bloque__nota">Opcional. Si no elegís ninguna, la tarjeta muestra la vigencia.</p><div class="marcas-sel">' +
       '<input type="search" id="filtro-marcas" placeholder="Buscar marca" aria-label="Buscar marca"><div class="marcas-sel__lista" id="lista-marcas">' +
       st.datos.locales.map(function (l) { return '<label class="marca-chip" data-nombre="' + esc(slug(l.nombre)) + '"><input type="checkbox" name="marcas" value="' + esc(l.id) + '"' + ((p.marcas || []).indexOf(l.id) > -1 ? " checked" : "") + ">" + esc(l.nombre) + "</label>"; }).join("") + "</div></div></div>" +
+      '<div class="bloque"><h3 class="bloque__titulo">Categoría</h3><p class="bloque__nota">Para el filtro de la web. Si no marcás ninguna, se toma de las marcas adheridas; sin marcas, va a “Todo el shopping”.</p><div class="marcas-sel__lista">' +
+      st.datos.categorias.map(function (c) { return '<label class="marca-chip"><input type="checkbox" name="categorias" value="' + esc(c.id) + '"' + (elegidas.indexOf(c.id) > -1 ? " checked" : "") + ">" + esc(c.nombre) + "</label>"; }).join("") + "</div></div>" +
       '<div class="bloque"><h3 class="bloque__titulo">Vigencia</h3><div class="dos">' +
       campo("Texto de vigencia", txt("vigencia", p.vigencia, ' maxlength="40" placeholder="Ej: Diciembre a febrero"')) +
       campo("Se oculta después del", '<input type="date" name="hasta" value="' + esc(p.hasta || "") + '">', "Opcional. Al día siguiente deja de verse sola.") + "</div>" +
@@ -554,9 +566,11 @@
     st.editor.guardar = function () {
       var f = $("#hoja-form"), v = function (n) { return f.elements[n].value.trim(); };
       if (!v("titulo")) return falta("titulo", "Poné un título.");
-      if (!v("tipo")) return falta("tipo", "Poné el tipo de promo.");
       var o = copia(p);
-      o.titulo = v("titulo"); o.detalle = v("detalle"); o.tipo = v("tipo"); o.vigencia = v("vigencia");
+      o.titulo = v("titulo"); o.detalle = v("detalle"); o.vigencia = v("vigencia");
+      delete o.tipo; // reemplazado por las categorías
+      var cats = $$('[name="categorias"]:checked', f).map(function (c) { return c.value; });
+      if (cats.length) o.categorias = cats; else delete o.categorias;
       o.color = (f.querySelector('[name="color"]:checked') || {}).value || "naranja";
       o.marcas = $$('[name="marcas"]:checked', f).map(function (c) { return c.value; });
       if (v("hasta")) o.hasta = v("hasta"); else delete o.hasta;

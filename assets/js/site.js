@@ -269,6 +269,13 @@
     var c = el.getAttribute("data-cat");
     el.innerHTML = D.locales.filter(function (l) { return l.categoria === c; }).map(function (l) { return filaLocal(l, el.hasAttribute("data-planta")); }).join("");
   }
+  // Categorías de una promo: las que se eligen en el panel; si no hay, las de sus marcas. Sin ninguna, vale para todo el shopping.
+  function catsPromo(p) {
+    if (p.categorias && p.categorias.length) return p.categorias.slice();
+    var cs = [];
+    (p.marcas || []).forEach(function (id) { var l = local(id); if (l && cs.indexOf(l.categoria) < 0) cs.push(l.categoria); });
+    return cs.length ? cs : ["general"];
+  }
   function renderPromos(el) {
     var lim = +el.getAttribute("data-limit") || D.promos.length;
     var esLink = el.hasAttribute("data-links");
@@ -280,7 +287,7 @@
       var logos = ls.length ? '<div class="promo__logos"><span class="sr-only">Marcas: ' + esc(ls.map(function (l) { return l.nombre; }).join(", ")) + "</span>" +
         ls.slice(0, 6).map(function (l) { return logoHTML(l, "promo").replace('<span class="', '<span title="' + esc(l.nombre) + '" class="'); }).join("") +
         (ls.length > 6 ? '<span class="promo__mas" aria-hidden="true">+' + (ls.length - 6) + "</span>" : "") + "</div>" : "";
-      return "<" + tag + ' class="promo promo--' + p.color + '" id="promo-' + p.id + '" data-tipo="' + esc(p.tipo) + '"' + (esLink ? ' href="descuentos.html#promo-' + p.id + '"' : "") + ">" +
+      return "<" + tag + ' class="promo promo--' + p.color + '" id="promo-' + p.id + '" data-cats="' + esc(catsPromo(p).join(" ")) + '"' + (esLink ? ' href="descuentos.html#promo-' + p.id + '"' : "") + ">" +
         '<span class="promo__hoja" aria-hidden="true"></span>' +
         '<div style="display:grid;gap:18px"><h3 class="d3">' + esc(p.titulo) + "</h3><p>" + esc(p.detalle) + "</p></div>" +
         '<div class="promo__base"><div class="promo__pie"><span>Vigencia: ' + esc(vig) + "</span>" + (p.ejemplo ? '<span class="muestra">Ejemplo · a confirmar</span>' : "") + "</div>" + logos + "</div></" + tag + ">";
@@ -441,20 +448,24 @@
     porHash();
   }
 
-  /* ---------- Promociones: filtro por tipo ---------- */
+  /* ---------- Promociones: filtro por categoría ---------- */
   function montarFiltroPromos() {
     // El aviso general de "contenido de ejemplo" se va cuando hay al menos una promo real
     var hayReales = D.promos.some(function (p) { return !p.ejemplo; });
     $$("[data-aviso-ejemplo]").forEach(function (el) { el.style.display = hayReales ? "none" : ""; });
     var chips = $("#filtro-promos"), grid = $("#promos-todas"); if (!chips || !grid) return;
-    var tipos = [];
-    D.promos.forEach(function (p) { if (tipos.indexOf(p.tipo) < 0) tipos.push(p.tipo); });
-    chips.innerHTML = '<button class="chip" type="button" data-t="" aria-pressed="true">Todas</button>' + tipos.map(function (t) { return '<button class="chip" type="button" data-t="' + esc(t) + '" aria-pressed="false">' + esc(t) + "</button>"; }).join("");
+    var usadas = {};
+    D.promos.forEach(function (p) { catsPromo(p).forEach(function (c) { usadas[c] = true; }); });
+    var opciones = D.categorias.filter(function (c) { return usadas[c.id]; }).map(function (c) { return [c.id, c.nombre]; });
+    if (usadas.general) opciones.push(["general", "Todo el shopping"]);
+    if (opciones.length < 2) { chips.style.display = "none"; return; }
+    chips.innerHTML = '<button class="chip" type="button" data-c="" aria-pressed="true">Todas</button>' + opciones.map(function (o) { return '<button class="chip" type="button" data-c="' + o[0] + '" aria-pressed="false">' + esc(o[1]) + "</button>"; }).join("");
     chips.addEventListener("click", function (e) {
       var b = e.target.closest("button"); if (!b) return;
-      var t = b.getAttribute("data-t");
+      var c = b.getAttribute("data-c");
       $$("button", chips).forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
-      $$(".promo", grid).forEach(function (p) { p.hidden = !!t && p.getAttribute("data-tipo") !== t; });
+      // style.display y no hidden: .promo tiene display:grid, que le gana al atributo
+      $$(".promo", grid).forEach(function (p) { p.style.display = !c || (" " + p.getAttribute("data-cats") + " ").indexOf(" " + c + " ") > -1 ? "" : "none"; });
     });
   }
 
