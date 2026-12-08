@@ -295,7 +295,7 @@
   }
   function renderAbiertos() {
     var n = abiertos();
-    $$("[data-abiertos]").forEach(function (el) {
+    $$(".estado[data-abiertos]").forEach(function (el) { // solo los contadores, no el chip "Abiertos ahora" del directorio
       el.setAttribute("data-abierto", String(n > 0));
       el.textContent = n > 0 ? n + " locales abiertos ahora" : "Todos los locales están cerrados ahora";
     });
