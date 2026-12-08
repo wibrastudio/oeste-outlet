@@ -2427,6 +2427,18 @@ window.OESTE = {
   ],
   "promos": [
     {
+      "id": "5-000-todas-las-entradas",
+      "tipo": "Entretenimiento",
+      "titulo": "$5.000 todas las entradas",
+      "detalle": "Precio outlet, solo en Haedo. Todas las entradas a $5.000 del 3 al 9 de diciembre.",
+      "marcas": [
+        "showcase"
+      ],
+      "vigencia": "Del 3 al 9/12",
+      "color": "naranja",
+      "hasta": "2026-12-09"
+    },
+    {
       "id": "temporada",
       "ejemplo": true,
       "tipo": "Campaña",
