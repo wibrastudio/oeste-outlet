@@ -384,7 +384,8 @@
       '<div class="ficha__ubi"><div class="caja"><b>Planta</b><span>' + plantaTxt(l.ubicacion.planta) + '</span></div><div class="caja"><b>Local</b><span>' + esc(l.ubicacion.local) + "</span></div>" +
         '<div class="caja caja--ancha"><b>Teléfono</b>' + (l.telefono ? '<a href="tel:' + esc(l.telefono.replace(/[^\d+]/g, "")) + '">' + esc(l.telefono) + "</a>" : '<span class="caja__pendiente">A confirmar</span>') + "</div></div>" +
       '<div style="display:grid;gap:10px"><h3 class="tag">Horarios de atención</h3><table class="semana"><tbody>' + filas + "</tbody></table></div>" + esp +
-      '<div class="acciones"><a class="btn" href="mapa.html?local=' + l.id + '">' + I.mapa + 'Ver en el mapa</a><a class="btn btn--linea" href="contacto.html#llegar">Cómo llegar</a></div>' +
+      '<div class="acciones">' + (l.web ? '<a class="btn" href="' + esc(l.web) + '" target="_blank" rel="noopener">' + esc(l.webTexto || "Sitio oficial") + "</a>" : "") +
+        '<a class="btn' + (l.web ? " btn--linea" : "") + '" href="mapa.html?local=' + l.id + '">' + I.mapa + 'Ver en el mapa</a><a class="btn btn--linea" href="contacto.html#llegar">Cómo llegar</a></div>' +
       "</div>";
     $(".ficha__cerrar", ficha).addEventListener("click", cerrarFicha);
     ficha.classList.add("is-abierta");

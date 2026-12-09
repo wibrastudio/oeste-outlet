@@ -415,6 +415,8 @@
       '<div class="tres">' + campo("Planta", '<select name="planta">' + opciones([["PB", "Planta baja"], ["PA", "Primer piso"]], l.ubicacion.planta) + "</select>") +
       campo("Número de local", txt("local", l.ubicacion.local, ' maxlength="20" placeholder="Ej: 38 o Isla"'), "Para ubicarlo en el plano.") +
       campo("Teléfono", '<input type="tel" name="telefono" value="' + esc(l.telefono || "") + '" placeholder="Opcional">') + "</div>" +
+      '<div class="dos">' + campo("Link del botón", '<input type="url" name="web" value="' + esc(l.web || "") + '" placeholder="https://…">', "Opcional. Sitio, tienda online o venta de entradas.") +
+      campo("Texto del botón", txt("webTexto", l.webTexto, ' maxlength="30" placeholder="Sitio oficial"')) + "</div>" +
       '<label class="check"><input type="checkbox" name="destacado" ' + (l.destacado ? "checked" : "") + "> Mostrar en la home (marcas destacadas)</label></div>" +
       '<div class="bloque"><h3 class="bloque__titulo">Logo</h3><div class="logo-editor"><div class="logo-vista" id="logo-vista"></div><div class="logo-editor__datos">' +
       '<div class="horarios__acciones"><span class="btn btn--tinta btn--chico subir">' + I.subir + 'Subir logo<input type="file" id="logo-archivo" accept="image/svg+xml,image/png,image/jpeg,image/webp" aria-label="Subir logo"></span>' +
@@ -447,6 +449,9 @@
       o.horarios = h.horario; o.especiales = es.lista;
       o.aConfirmar = f.elements.aConfirmar.checked; o.destacado = f.elements.destacado.checked;
       if (v("telefono")) o.telefono = v("telefono"); else delete o.telefono;
+      if (v("web") && !/^https?:\/\//i.test(v("web"))) return falta("web", "El link tiene que empezar con https://");
+      if (v("web")) o.web = v("web"); else delete o.web;
+      if (v("web") && v("webTexto")) o.webTexto = v("webTexto"); else delete o.webTexto;
       var esc_ = +f.elements.logoEscala.value; if (esc_ && esc_ !== 1) o.logoEscala = esc_; else delete o.logoEscala;
       if (v("logoColor")) o.logoColor = v("logoColor"); else delete o.logoColor;
       if (nuevo) o.id = unico(slug(o.nombre), st.datos.locales);

@@ -2335,7 +2335,9 @@ window.OESTE = {
       "aConfirmar": true,
       "destacado": true,
       "logo": "assets/img/logos/showcase.svg",
-      "logoColor": "blanco"
+      "logoColor": "blanco",
+      "web": "https://entradas.todoshowcase.com/showcase/",
+      "webTexto": "Comprar entradas"
     },
     {
       "id": "funpoint",
