@@ -698,8 +698,7 @@ window.OESTE = {
       "especiales": [],
       "aConfirmar": true,
       "destacado": true,
-      "logo": "assets/img/logos/rusty.png",
-      "telefono": "213123"
+      "logo": "assets/img/logos/rusty.png"
     },
     {
       "id": "cristobal-colon",
