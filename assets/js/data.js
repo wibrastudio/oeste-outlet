@@ -741,7 +741,7 @@ window.OESTE = {
       },
       "especiales": [],
       "aConfirmar": true,
-      "destacado": false,
+      "destacado": true,
       "logo": "assets/img/logos/cristobal-colon.png",
       "logoEscala": 1.4
     },
