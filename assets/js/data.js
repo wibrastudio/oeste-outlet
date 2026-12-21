@@ -697,7 +697,7 @@ window.OESTE = {
       },
       "especiales": [],
       "aConfirmar": true,
-      "destacado": true,
+      "destacado": false,
       "logo": "assets/img/logos/rusty.png"
     },
     {
